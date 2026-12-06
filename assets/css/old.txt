@@ -1,0 +1,3598 @@
+
+
+/*-----------------------------------*\
+  #CUSTOM PROPERTY
+\*-----------------------------------*/
+
+:root {
+
+  /**
+   * colors
+   */
+
+  /* gradient */
+.bolder{
+    font-weight: bold;
+    color: #2274aa;
+}
+  --bg-gradient-onyx: linear-gradient(
+    to bottom right, 
+    hsl(240, 1%, 25%) 3%, 
+    hsl(0, 0%, 19%) 97%
+  );
+  --bg-gradient-jet: linear-gradient(
+    to bottom right, 
+    hsla(240, 1%, 18%, 0.251) 0%, 
+    hsla(240, 2%, 11%, 0) 100%
+  ), hsl(240, 2%, 13%);
+  --bg-gradient-yellow-1: linear-gradient(
+    to bottom right, 
+    hsl(204, 67%, 40%) 0%, 
+    hsla(36, 100%, 69%, 0) 50%
+  );
+  --bg-gradient-yellow-2: linear-gradient(
+    135deg, 
+    hsla(45, 100%, 71%, 0.251) 0%, 
+    hsla(35, 100%, 68%, 0) 59.86%
+  ), hsl(240, 2%, 13%);
+  --border-gradient-onyx: linear-gradient(
+    to bottom right, 
+    hsl(0, 0%, 25%) 0%, 
+    hsla(0, 0%, 25%, 0) 50%
+  );
+  --text-gradient-yellow: linear-gradient(
+    to right, 
+    hsl(204, 67%, 40%), 
+    hsl(204, 67%, 40%)
+  );
+
+  /* solid */
+
+  --jet: hsl(0, 0%, 22%);
+  --onyx: hsl(240, 1%, 17%);
+  --eerie-black-1: hsl(240, 2%, 13%);
+  --eerie-black-2: hsl(240, 2%, 12%);
+  --smoky-black: hsl(0, 0%, 7%);
+  --white-1: hsl(0, 0%, 100%);
+  --white-2: hsl(0, 0%, 98%);
+  --orange-yellow-crayola: hsl(204, 67%, 40%);
+  --vegas-gold: hsl(204, 67%, 40%);
+  --light-gray: hsl(0, 0%, 84%);
+  --light-gray-70: hsla(0, 0%, 84%, 0.7);
+  --bittersweet-shimmer: hsl(0, 43%, 51%);
+
+  /**
+   * typography
+   */
+
+  /* font-family */
+  --ff-poppins: 'Poppins', sans-serif;
+
+  /* font-size */
+  --fs-1: 24px;
+  --fs-2: 18px;
+  --fs-3: 17px;
+  --fs-4: 16px;
+  --fs-5: 15px;
+  --fs-6: 14px;
+  --fs-7: 13px;
+  --fs-8: 11px;
+
+  /* font-weight */
+  --fw-300: 300;
+  --fw-400: 400;
+  --fw-500: 500;
+  --fw-600: 600;
+
+  /**
+   * shadow
+   */
+  
+  --shadow-1: -4px 8px 24px hsla(0, 0%, 0%, 0.25);
+  --shadow-2: 0 16px 30px hsla(0, 0%, 0%, 0.25);
+  --shadow-3: 0 16px 40px hsla(0, 0%, 0%, 0.25);
+  --shadow-4: 0 25px 50px hsla(0, 0%, 0%, 0.15);
+  --shadow-5: 0 24px 80px hsla(0, 0%, 0%, 0.25);
+
+  /**
+   * transition
+   */
+
+  --transition-1: 0.25s ease;
+  --transition-2: 0.5s ease-in-out;
+
+}
+
+
+
+
+
+/*-----------------------------------*\
+  #RESET
+\*-----------------------------------*/
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+a { text-decoration: none; }
+
+li { list-style: none; }
+
+img, ion-icon, a, button, time, span { display: block; }
+
+button {
+  font: inherit;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+input, textarea {
+  display: block;
+  width: 100%;
+  background: none;
+  font: inherit;
+}
+
+::selection {
+  background: var(--orange-yellow-crayola);
+  color: var(--smoky-black);
+}
+
+:focus { outline-color: var(--orange-yellow-crayola); }
+
+html { font-family: var(--ff-poppins); }
+
+body { background: var(--smoky-black); }
+
+
+
+
+
+/*-----------------------------------*\
+  #REUSED STYLE
+\*-----------------------------------*/
+
+.sidebar,
+article {
+  background: var(--eerie-black-2);
+  border: 1px solid var(--jet);
+  border-radius: 20px;
+  padding: 15px;
+  box-shadow: var(--shadow-1);
+  z-index: 1;
+}
+
+/* Add this to your existing style.css file, or modify the old entry */
+
+.download-cv-btn {
+    /* Layout: Puts the icon and text in a row */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px; /* Spacing between the icon and text */
+    
+    /* Styling */
+    background: #2274AA; /* The requested blue color */
+    color: var(--color-white); /* Ensures text is white/light for contrast */
+    text-decoration: none;
+    padding: 10px 15px;
+    margin: 10px 20px;
+    border-radius: 14px; /* Maintain your current styling */
+    font-family: inherit;
+    font-size: var(--fs-7);
+    font-weight: var(--fw-500);
+    box-shadow: var(--shadow-2);
+    cursor: pointer;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.download-cv-btn:hover {
+    /* Optional: Slightly darken the blue on hover for feedback */
+    background: #1e6396; 
+    box-shadow: var(--shadow-1);
+}
+
+.download-cv-btn ion-icon {
+    font-size: 1.2rem;
+}
+
+.separator {
+  width: 100%;
+  height: 1px;
+  background: var(--jet);
+  margin: 16px 0;
+}
+
+.icon-box {
+  position: relative;
+  background: var(--border-gradient-onyx);
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 16px;
+  color: var(--orange-yellow-crayola);
+  box-shadow: var(--shadow-1);
+  z-index: 1;
+}
+
+.icon-box::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  background: var(--eerie-black-1);
+  border-radius: inherit;
+  z-index: -1;
+}
+
+.icon-box ion-icon { --ionicon-stroke-width: 35px; }
+
+article { display: none; }
+
+article.active {
+  display: block;
+  animation: fade 0.5s ease backwards;
+}
+
+@keyframes fade {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.h2,
+.h3,
+.h4,
+.h5 {
+  color: var(--white-2);
+  text-transform: capitalize;
+}
+
+.h2 { font-size: var(--fs-1); }
+
+.h3 { font-size: var(--fs-2); }
+
+.h4 { font-size: var(--fs-4); }
+
+.h5 {
+  font-size: var(--fs-7);
+  font-weight: var(--fw-500);
+}
+
+.article-title {
+  position: relative;
+  padding-bottom: 7px;
+}
+
+.article-title::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 30px;
+  height: 3px;
+  background: var(--text-gradient-yellow);
+  border-radius: 3px;
+}
+
+.has-scrollbar::-webkit-scrollbar {
+  width: 5px; /* for vertical scrollbar */
+  height: 5px; /* for horizontal scrollbar */
+}
+
+.has-scrollbar::-webkit-scrollbar-track {
+  background: var(--onyx);
+  border-radius: 5px;
+}
+
+.has-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--orange-yellow-crayola);
+  border-radius: 5px;
+}
+
+.has-scrollbar::-webkit-scrollbar-button { width: 20px; }
+
+.content-card {
+  position: relative;
+  background: var(--border-gradient-onyx);
+  padding: 15px;
+  padding-top: 45px;
+  border-radius: 14px;
+  box-shadow: var(--shadow-2);
+  cursor: pointer;
+  z-index: 1;
+}
+
+.content-card::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  background: var(--bg-gradient-jet);
+  border-radius: inherit;
+  z-index: -1;
+}
+
+
+
+
+
+/*-----------------------------------*\
+  #MAIN
+\*-----------------------------------*/
+
+main {
+  margin: 15px 12px;
+  margin-bottom: 75px;
+  min-width: 259px;
+}
+
+
+
+
+
+/*-----------------------------------*\
+  #SIDEBAR
+\*-----------------------------------*/
+
+.sidebar {
+  margin-bottom: 15px;
+  max-height: 196px !important;
+  overflow: hidden;
+  transition: var(--transition-2);
+}
+
+.sidebar.active { max-height: 100% }
+
+.sidebar-info {
+  position: relative;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 15px;
+}
+
+.avatar-box {
+  background: var(--bg-gradient-onyx);
+  border-radius: 20px;
+}
+
+.info-content .name {
+  color: var(--white-2);
+  font-size: var(--fs-3);
+  font-weight: var(--fw-500);
+  letter-spacing: -0.25px;
+  margin-bottom: 10px;
+}
+
+.info-content .title {
+  color: var(--white-1);
+  background: var(--onyx);
+  font-size: var(--fs-8);
+  font-weight: var(--fw-300);
+  width: max-content;
+  padding: 3px 12px;
+  border-radius: 8px;
+}
+
+.info_more-btn {
+  position: absolute;
+  top: -15px;
+  right: -15px;
+  border-radius: 0 15px;
+  font-size: 13px;
+  color: var(--orange-yellow-crayola);
+  background: var(--border-gradient-onyx);
+  padding: 10px;
+  box-shadow: var(--shadow-2);
+  transition: var(--transition-1);
+  z-index: 1;
+}
+
+.info_more-btn::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: var(--bg-gradient-jet);
+  transition: var(--transition-1);
+  z-index: -1;
+}
+
+.info_more-btn:hover,
+.info_more-btn:focus { background: var(--bg-gradient-yellow-1); }
+
+.info_more-btn:hover::before,
+.info_more-btn:focus::before { background: var(--bg-gradient-yellow-2); }
+
+.info_more-btn span { display: none; }
+
+.sidebar-info_more {
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition-2);
+}
+
+.sidebar.active .sidebar-info_more {
+  opacity: 1;
+  visibility: visible;
+}
+
+.contacts-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.contact-item {
+  min-width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.contact-info {
+  max-width: calc(100% - 46px);
+  width: calc(100% - 46px);
+}
+
+.contact-title {
+  color: var(--light-gray-70);
+  font-size: var(--fs-8);
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.contact-info :is(.contact-link, time, address) {
+  color: var(--white-2);
+  font-size: var(--fs-7);
+}
+
+.contact-info address { font-style: normal; }
+
+.social-list {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: 4px;
+  padding-left: 7px;
+}
+
+.social-item .social-link {
+  color: var(--light-gray-70);
+  font-size: 18px;
+}
+
+
+.social-item .social-link:hover { color: var(--vegas-gold); }
+
+
+
+
+
+/*-----------------------------------*\
+  #NAVBAR
+\*-----------------------------------*/
+
+.navbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: hsla(240, 1%, 17%, 0.75);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--jet);
+  border-radius: 12px 12px 0 0;
+  box-shadow: var(--shadow-2);
+  z-index: 5;
+}
+
+.navbar-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  padding: 0 10px;
+}
+
+.navbar-link {
+  color: var(--light-gray);
+  font-size: var(--fs-8);
+  padding: 20px 7px;
+  transition: color var(--transition-1);
+}
+
+.navbar-link:hover,
+.navbar-link:focus { color: var(--light-gray-70); }
+
+.navbar-link.active { color: var(--orange-yellow-crayola); }
+
+
+
+
+
+/*-----------------------------------*\
+  #ABOUT
+\*-----------------------------------*/
+
+.about .article-title { margin-bottom: 15px; }
+
+.about-text {
+  color: var(--light-gray);
+  font-size: var(--fs-6);
+  font-weight: var(--fw-300);
+  line-height: 1.6;
+}
+
+.about-text p { margin-bottom: 15px; }
+
+
+
+/**
+ * #service 
+ */
+
+.service { margin-bottom: 35px; }
+
+.service-title { margin-bottom: 20px; }
+
+.service-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.service-item {
+  position: relative;
+  background: var(--border-gradient-onyx);
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: var(--shadow-2);
+  z-index: 1;
+}
+
+.service-item::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  background: var(--bg-gradient-jet);
+  border-radius: inherit;
+  z-index: -1;
+}
+
+.service-icon-box { margin-bottom: 10px; }
+
+.service-icon-box img { margin: auto; }
+
+.service-content-box { text-align: center; }
+
+.service-item-title { margin-bottom: 7px; }
+
+.service-item-text {
+  color: var(--light-gray);
+  font-size: var(--fs-6);
+  font-weight: var(--fw-3);
+  line-height: 1.6;
+}
+
+
+/**
+ * #testimonials 
+ */
+
+.testimonials { margin-bottom: 30px; }
+
+.testimonials-title { margin-bottom: 20px; }
+
+.testimonials-list {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 15px;
+  margin: 0 -15px;
+  padding: 25px 15px;
+  padding-bottom: 35px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: inline mandatory;
+}
+
+.testimonials-item {
+  min-width: 100%;
+  scroll-snap-align: center;
+}
+
+.testimonials-avatar-box {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(15px, -25px);
+  background: var(--bg-gradient-onyx);
+  border-radius: 14px;
+  box-shadow: var(--shadow-1);
+}
+
+.testimonials-item-title { margin-bottom: 7px; }
+
+.testimonials-text {
+  color: var(--light-gray);
+  font-size: var(--fs-6);
+  font-weight: var(--fw-300);
+  line-height: 1.6;
+  display: -webkit-box;
+  line-clamp: 4;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+
+/**
+ * #testimonials-modal
+ */
+
+.modal-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  z-index: 20;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.modal-container::-webkit-scrollbar { display: none; }
+
+.modal-container.active {
+  pointer-events: all;
+  visibility: visible;
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: hsl(0, 0%, 5%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 1;
+  transition: var(--transition-1);
+}
+
+.overlay.active {
+  opacity: 0.8;
+  visibility: visible;
+  pointer-events: all;
+}
+
+.testimonials-modal {
+  background: var(--eerie-black-2);
+  position: relative;
+  padding: 15px;
+  margin: 15px 12px;
+  border: 1px solid var(--jet);
+  border-radius: 14px;
+  box-shadow: var(--shadow-5);
+  transform: scale(1.2);
+  opacity: 0;
+  transition: var(--transition-1);
+  z-index: 2;
+}
+
+.modal-container.active .testimonials-modal {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: var(--onyx);
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--white-2);
+  font-size: 18px;
+  opacity: 0.7;
+}
+
+.modal-close-btn:hover,
+.modal-close-btn:focus { opacity: 1; }
+
+.modal-close-btn ion-icon { --ionicon-stroke-width: 50px; }
+
+.modal-avatar-box {
+  background: var(--bg-gradient-onyx);
+  width: max-content;
+  border-radius: 14px;
+  margin-bottom: 15px;
+  box-shadow: var(--shadow-2);
+}
+
+.modal-img-wrapper > img { display: none; }
+
+.modal-title { margin-bottom: 4px; }
+
+.modal-content time {
+  font-size: var(--fs-6);
+  color: var(--light-gray-70);
+  font-weight: var(--fw-300);
+  margin-bottom: 10px;
+}
+
+.modal-content p {
+  color: var(--light-gray);
+  font-size: var(--fs-6);
+  font-weight: var(--fw-300);
+  line-height: 1.6;
+}
+
+
+/**
+ * #clients 
+ */
+
+.clients { margin-bottom: 15px; }
+
+.clients-list {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 15px;
+  margin: 0 -15px;
+  padding: 25px;
+  padding-bottom: 25px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: inline mandatory;
+  scroll-padding-inline: 25px;
+}
+
+.clients-item {
+  min-width: 60%;
+  scroll-snap-align: start;
+}
+
+.clients-item img {
+  width: 60%;
+  filter: grayscale(1);
+  transition: var(--transition-1);
+}
+
+.clients-item img:hover { filter: grayscale(0); }
+
+
+
+
+
+/*-----------------------------------*\
+  #RESUME
+\*-----------------------------------*/
+
+.article-title { margin-bottom: 30px; }
+
+
+/**
+ * education and experience 
+ */
+
+.timeline { margin-bottom: 30px; }
+
+.timeline .title-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+      
+}
+
+.timeline-list {
+  font-size: var(--fs-6);
+  margin-left: 45px;
+}
+
+.timeline-item { position: relative; }
+
+.timeline-item:not(:last-child) { margin-bottom: 20px; }
+
+.timeline-item-title {
+  font-size: var(--fs-6);
+  line-height: 1.3;
+  margin-bottom: 7px;
+}
+
+.timeline-list span {
+  color: var(--vegas-gold);
+  font-weight: var(--fw-400);
+  line-height: 1.6;
+}
+
+.timeline-item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: -25px;
+  left: -30px;
+  width: 1px;
+  height: calc(100% + 50px);
+  background: var(--jet);
+}
+
+.timeline-item::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: -33px;
+  height: 6px;
+  width: 6px;
+  background: var(--text-gradient-yellow);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--jet);
+}
+
+.skill-progress-fill {
+  /* Set the initial width to 0 for animation start */
+  width: 0; 
+  
+  /* Add the transition property for smooth animation */
+  /* 2.0s duration with a smooth cubic-bezier timing function */
+  transition: width 2.0s cubic-bezier(0.25, 1, 0.5, 1);
+  
+  /* Retain any existing styles (e.g., height, background-color) */
+}
+
+.timeline-text {
+  color: var(--light-gray);
+  font-weight: var(--fw-300);
+  line-height: 1.6;
+}
+.timeline-text li {list-style: circle;padding: 5px 0;}
+
+ul.timeline-text {
+    padding-left: 20px;
+}
+
+/* .timeline h3 {
+    color: hsl(204, 67%, 40%);
+} */
+/**
+ * skills 
+ */
+
+.skills-title { margin-bottom: 20px; }
+
+.skills-list { padding: 20px; }
+
+
+.skills-item:not(:last-child) { margin-bottom: 15px; }
+
+.skill .title-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 8px;
+  justify-content: space-between;
+}
+
+.skill .title-wrapper data {
+  color: var(--light-gray);
+  font-size: var(--fs-7);
+  font-weight: var(--fw-300);
+}
+
+.skill-progress-bg {
+  background: var(--jet);
+  width: 100%;
+  height: 8px;
+  border-radius: 10px;
+}
+
+.skill-progress-fill {
+  background: var(--text-gradient-yellow);
+  height: 100%;
+  border-radius: inherit;
+}
+
+
+
+
+
+/*-----------------------------------*\
+  #PORTFOLIO
+\*-----------------------------------*/
+
+.filter-list { display: none; }
+
+.filter-select-box {
+  position: relative;
+  margin-bottom: 25px;
+}
+
+.filter-select {
+  background: var(--eerie-black-2);
+  color: var(--light-gray);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--jet);
+  border-radius: 14px;
+  font-size: var(--fs-6);
+  font-weight: var(--fw-300);
+}
+
+.filter-select.active .select-icon { transform: rotate(0.5turn); }
+
+.select-list {
+  background: var(--eerie-black-2);
+  position: absolute;
+  top: calc(100% + 6px);
+  width: 100%;
+  padding: 6px;
+  border: 1px solid var(--jet);
+  border-radius: 14px;
+  z-index: 2;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: 0.15s ease-in-out;
+}
+
+.filter-select.active + .select-list {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: all;
+}
+
+.select-item button {
+  background: var(--eerie-black-2);
+  color: var(--light-gray);
+  font-size: var(--fs-6);
+  font-weight: var(--fw-300);
+  text-transform: capitalize;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+
+.select-item button:hover { --eerie-black-2: hsl(240, 2%, 20%); }
+
+.project-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+  margin-bottom: 10px;
+}
+
+.project-item { display: none; }
+
+.project-item.active {
+  display: block;
+  animation: scaleUp 0.25s ease forwards;
+}
+
+@keyframes scaleUp {
+  0% { transform: scale(0.5); }
+  100% { transform: scale(1); }
+}
+
+.project-item > a { width: 100%; }
+
+.project-img {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 15px;
+}
+
+.project-img::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  z-index: 1;
+  transition: var(--transition-1);
+}
+
+.project-item > a:hover .project-img::before { background: hsla(0, 0%, 0%, 0.5); }
+
+.project-item-icon-box {
+  --scale: 0.8;
+
+  background: var(--jet);
+  color: var(--orange-yellow-crayola);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(var(--scale));
+  font-size: 20px;
+  padding: 18px;
+  border-radius: 12px;
+  opacity: 0;
+  z-index: 1;
+  transition: var(--transition-1);
+}
+
+.project-item > a:hover .project-item-icon-box {
+  --scale: 1;
+  opacity: 1;
+}
+
+.project-item-icon-box ion-icon { --ionicon-stroke-width: 50px; }
+
+.project-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition-1);
+}
+
+.project-item > a:hover img { transform: scale(1.1); }
+
+.project-title,
+.project-category { margin-left: 10px; }
+
+.project-title {
+  color: var(--white-2);
+  font-size: var(--fs-5);
+  font-weight: var(--fw-400);
+  text-transform: capitalize;
+  line-height: 1.3;
+}
+
+.project-category {
+  color: var(--light-gray-70);
+  font-size: var(--fs-6);
+  font-weight: var(--fw-300);
+}
+
+
+/* Default state: Gray */
+.fiverr-icon {
+  filter: grayscale(1) brightness(1.5);
+  transition: filter 0.3s ease; /* Makes the transition smooth */
+}
+
+/* PASTE THIS NEW CODE */
+.social-link:hover .fiverr-icon {
+  /* This specific filter combination turns the icon Blue (#2274aa) */
+  filter: invert(34%) sepia(48%) saturate(3474%) hue-rotate(186deg) brightness(94%) contrast(88%);
+  
+  /* Optional: slightly enlarge it like the other icons */
+  transform: scale(1.1); 
+}
+
+/*-----------------------------------*\
+  #BLOG
+\*-----------------------------------*/
+
+.blog-posts { margin-bottom: 10px; }
+
+.blog-posts-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.blog-post-item > a {
+  position: relative;
+  background: var(--border-gradient-onyx);
+  height: 100%;
+  box-shadow: var(--shadow-4);
+  border-radius: 16px;
+  z-index: 1;
+}
+
+.blog-post-item > a::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: var(--eerie-black-1);
+  z-index: -1;
+}
+
+.blog-banner-box {
+  width: 100%;
+  height: 200px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.blog-banner-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition-1);
+}
+
+.blog-post-item > a:hover .blog-banner-box img { transform: scale(1.1); }
+
+.blog-content { padding: 15px; }
+
+.blog-meta {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.blog-meta :is(.blog-category, time) {
+  color: var(--light-gray-70);
+  font-size: var(--fs-6);
+  font-weight: var(--fw-300);
+}
+
+.blog-meta .dot {
+  background: var(--light-gray-70);
+  width: 4px;
+  height: 4px;
+  border-radius: 4px;
+}
+
+.blog-item-title {
+  margin-bottom: 10px;
+  line-height: 1.3;
+  transition: var(--transition-1);
+}
+
+.blog-post-item > a:hover .blog-item-title { color: var(--orange-yellow-crayola); }
+
+.blog-text {
+  color: var(--light-gray);
+  font-size: var(--fs-6);
+  font-weight: var(--fw-300);
+  line-height: 1.6;
+}
+
+
+
+
+
+/*-----------------------------------*\
+  #CONTACT
+\*-----------------------------------*/
+
+.mapbox {
+  position: relative;
+  height: 250px;
+  width: 100%;
+  border-radius: 16px;
+  margin-bottom: 30px;
+  border: 1px solid var(--jet);
+  overflow: hidden;
+}
+
+.mapbox figure { height: 100%; }
+
+.mapbox iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  filter: grayscale(1) invert(1);
+}
+
+.contact-form { margin-bottom: 10px; }
+
+.form-title { margin-bottom: 20px; }
+
+.input-wrapper {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 25px;
+  margin-bottom: 25px;
+}
+
+.form-input {
+  color: var(--white-2);
+  font-size: var(--fs-6);
+  font-weight: var(--fw-400);
+  padding: 13px 20px;
+  border: 1px solid var(--jet);
+  border-radius: 14px;
+  outline: none;
+}
+
+.form-input::placeholder { font-weight: var(--fw-500); }
+
+.form-input:focus { border-color: var(--orange-yellow-crayola); }
+
+textarea.form-input {
+  min-height: 100px;
+  height: 120px;
+  max-height: 200px;
+  resize: vertical;
+  margin-bottom: 25px;
+}
+
+textarea.form-input::-webkit-resizer { display: none; }
+
+.form-input:focus:invalid { border-color: var(--bittersweet-shimmer); }
+
+.form-btn {
+  position: relative;
+  width: 100%;
+  background: var(--border-gradient-onyx);
+  color: var(--orange-yellow-crayola);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 20px;
+  border-radius: 14px;
+  font-size: var(--fs-6);
+  text-transform: capitalize;
+  box-shadow: var(--shadow-3);
+  z-index: 1;
+  transition: var(--transition-1);
+}
+
+.form-btn::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  background: var(--bg-gradient-jet);
+  border-radius: inherit;
+  z-index: -1;
+  transition: var(--transition-1);
+}
+
+.form-btn ion-icon { font-size: 16px; }
+
+.form-btn:hover { background: var(--bg-gradient-yellow-1); }
+
+.form-btn:hover::before { background: var(--bg-gradient-yellow-2); }
+
+.form-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.form-btn:disabled:hover { background: var(--border-gradient-onyx); }
+
+.form-btn:disabled:hover::before { background: var(--bg-gradient-jet); }
+
+
+
+
+
+/*-----------------------------------*\
+  #RESPONSIVE
+\*-----------------------------------*/
+
+/**
+ * responsive larger than 450px screen
+ */
+@media (min-width: 320px) and (max-width: 400px) {
+    .sidebar-info {
+    justify-content: center;
+    flex-wrap: wrap;
+    .info-content .name {
+        text-align: center;
+    }
+}
+
+.sidebar {
+    max-height: 177px;
+}
+}
+@media (min-width: 450px) {
+
+  /**
+   * client
+   */
+
+  .clients-item { min-width: calc(30% - 20px); }
+
+
+
+  /**
+   * #PORTFOLIO, BLOG 
+   */
+
+  .project-img,
+  .blog-banner-box { height: auto; }
+
+
+
+
+}
+
+
+
+
+
+/**
+ * responsive larger than 580px screen
+ */
+
+@media (min-width: 580px) {
+
+  /**
+   * CUSTOM PROPERTY
+   */
+
+  :root {
+
+    /**
+     * typography
+     */
+
+    --fs-1: 32px;
+    --fs-2: 24px;
+    --fs-3: 26px;
+    --fs-4: 18px;
+    --fs-6: 15px;
+    --fs-7: 15px;
+    --fs-8: 12px;
+
+  }
+
+
+
+  /**
+   * #REUSED STYLE
+   */
+
+  .sidebar, article {
+    width: 520px;
+    margin-inline: auto;
+    padding: 30px;
+  }
+
+  .article-title {
+    font-weight: var(--fw-600);
+    padding-bottom: 15px;
+  }
+
+  .article-title::after {
+    width: 40px;
+    height: 5px;
+  }
+
+  .icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    font-size: 18px;
+  }
+
+
+
+  /**
+   * #MAIN
+   */
+
+  main {
+    margin-top: 60px;
+    margin-bottom: 100px;
+  }
+
+
+
+  /**
+   * #SIDEBAR
+   */
+
+  .sidebar {
+    max-height: 180px;
+    margin-bottom: 30px;
+  }
+
+
+  
+
+  .sidebar.active { max-height: 584px; }
+
+  .sidebar-info { gap: 25px; }
+
+  .avatar-box { border-radius: 30px; }
+
+  .avatar-box img { width: 120px; }
+
+  .info-content .name { margin-bottom: 15px; }
+
+  .info-content .title { padding: 5px 18px; }
+
+  .info_more-btn {
+    top: -30px;
+    right: -30px;
+    padding: 10px 15px;
+  }
+
+  .info_more-btn span {
+    display: block;
+    font-size: var(--fs-8);
+  }
+
+  .info_more-btn ion-icon { display: none; }
+
+  .separator { margin: 32px 0; }
+
+  .contacts-list { gap: 20px; }
+
+  .contact-info {
+    max-width: calc(100% - 64px);
+    width: calc(100% - 64px);
+  }
+
+
+
+  /**
+   * #NAVBAR
+   */
+
+  .navbar { border-radius: 20px 20px 0 0; }
+
+  .navbar-list { gap: 20px; }
+
+  .navbar-link { --fs-8: 14px; }
+
+
+
+  /**
+   * #ABOUT
+   */
+
+  .about .article-title { margin-bottom: 20px; }
+
+  .about-text { margin-bottom: 40px; }
+
+  /* service */
+
+  .service-item {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 30px;
+  }
+
+  .service-icon-box {
+    margin-bottom: 0;
+    margin-top: 5px;
+  }
+
+  .service-content-box { text-align: left; }
+
+  /* testimonials */
+
+  .testimonials-title { margin-bottom: 25px; }
+
+  .testimonials-list {
+    gap: 30px;
+    margin: 0 -30px;
+    padding: 30px;
+    padding-bottom: 35px;
+  }
+
+  .content-card {
+    padding: 30px;
+    padding-top: 25px;
+  }
+
+  .testimonials-avatar-box {
+    transform: translate(30px, -30px);
+    border-radius: 20px;
+  }
+
+  .testimonials-avatar-box img { width: 80px; }
+
+  .testimonials-item-title {
+    margin-bottom: 10px;
+    margin-left: 95px;
+  }
+
+  .testimonials-text {
+    line-clamp: 2;
+    -webkit-line-clamp: 2;
+  }
+
+  /* testimonials modal */
+
+  .modal-container { padding: 20px; }
+
+  .testimonials-modal {
+    display: flex;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 25px;
+    padding: 30px;
+    border-radius: 20px;
+  }
+
+  .modal-img-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .modal-avatar-box {
+    border-radius: 18px;
+    margin-bottom: 0;
+  }
+
+  .modal-avatar-box img { width: 65px; }
+
+  .modal-img-wrapper > img {
+    display: block;
+    flex-grow: 1;
+    width: 35px;
+  }
+
+  /* clients */
+
+  .clients-list {
+    gap: 50px;
+    margin: 0 -30px;
+    padding: 45px;
+    scroll-padding-inline: 45px;
+  }
+
+  .clients-item { min-width: calc(33.33% - 35px); }
+
+
+
+  /**
+   * #RESUME
+   */
+
+  .timeline-list { margin-left: 65px; }
+
+  .timeline-item:not(:last-child)::before { left: -40px; }
+
+  .timeline-item::after {
+    height: 8px;
+    width: 8px;
+    left: -43px;
+  }
+
+  .skills-item:not(:last-child) { margin-bottom: 25px; }
+
+
+
+  /**
+   * #PORTFOLIO, BLOG
+   */
+
+  .project-img, .blog-banner-box { border-radius: 16px; }
+
+  .blog-posts-list { gap: 30px; }
+
+  .blog-content { padding: 25px; }
+
+
+
+  /**
+   * #CONTACT
+   */
+
+  .mapbox {
+    height: 380px;
+    border-radius: 18px;
+  }
+
+  .input-wrapper {
+    gap: 30px;
+    margin-bottom: 30px;
+  }
+
+  .form-input { padding: 15px 20px; }
+
+  textarea.form-input { margin-bottom: 30px; }
+
+  .form-btn {
+    --fs-6: 16px;
+    padding: 16px 20px;
+  }
+
+  .form-btn ion-icon { font-size: 18px; }
+
+}
+
+
+
+
+
+/**
+ * responsive larger than 768px screen
+ */
+
+@media (min-width: 768px) {
+
+  /**
+   * REUSED STYLE
+   */
+
+  .sidebar, article { width: 700px; }
+
+  .has-scrollbar::-webkit-scrollbar-button { width: 100px; }
+
+
+
+  /**
+   * SIDEBAR
+   */
+
+  .contacts-list {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 15px;
+  }
+
+
+
+  /**
+   * NAVBAR
+   */
+
+  .navbar-link { --fs-8: 15px; }
+
+
+
+  /**
+   * ABOUT
+   */
+
+  /* testimonials modal */
+
+  .testimonials-modal {
+    gap: 35px;
+    max-width: 680px;
+  }
+
+  .modal-avatar-box img { width: 80px; }
+
+
+
+  /**
+   * PORTFOLIO
+   */
+
+  .article-title { padding-bottom: 20px; }
+
+  .filter-select-box { display: none; }
+
+  .filter-list {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 25px;
+    padding-left: 5px;
+    margin-bottom: 30px;
+  }
+
+  .filter-item button {
+    color: var(--light-gray);
+    font-size: var(--fs-5);
+    transition: var(--transition-1);
+  }
+
+  .filter-item button:hover { color: var(--light-gray-70); }
+
+  .filter-item button.active { color: var(--orange-yellow-crayola); }
+
+  /* portfolio and blog grid */
+
+  .project-list, .blog-posts-list { grid-template-columns: 1fr 1fr; }
+
+
+
+  /**
+   * CONTACT
+   */
+
+  .input-wrapper { grid-template-columns: 1fr 1fr; }
+
+  .form-btn {
+    width: max-content;
+    margin-left: auto;
+  }
+  
+}
+
+
+
+
+
+/**
+ * responsive larger than 1024px screen
+ */
+
+@media (min-width: 1024px) {
+
+  /**
+   * CUSTOM PROPERTY
+   */
+
+  :root {
+
+    /**
+    * shadow
+    */
+
+    --shadow-1: -4px 8px 24px hsla(0, 0%, 0%, 0.125);
+    --shadow-2: 0 16px 30px hsla(0, 0%, 0%, 0.125);
+    --shadow-3: 0 16px 40px hsla(0, 0%, 0%, 0.125);
+
+  }
+
+
+
+  /**
+   * REUSED STYLE
+   */
+
+  .sidebar, article {
+    width: 950px;
+    box-shadow: var(--shadow-5);
+  }
+
+
+
+  /**
+   * MAIN 
+   */
+
+  main { margin-bottom: 60px; }
+
+  .main-content {
+    position: relative;
+    width: max-content;
+    margin: auto;
+  }
+
+
+
+  /**
+   * NAVBAR
+   */
+
+  .navbar {
+    position: absolute;
+    bottom: auto;
+    top: 0;
+    left: auto;
+    right: 0;
+    width: max-content;
+    border-radius: 0 20px;
+    padding: 0 20px;
+    box-shadow: none;
+  }
+
+  .navbar-list {
+    gap: 30px;
+    padding: 0 20px;
+  }
+
+  .navbar-link { font-weight: var(--fw-500); }
+
+
+
+  /**
+   * ABOUT
+   */
+
+  /* service */
+
+  .service-list {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 25px;
+  }
+
+  /* testimonials */
+
+  .testimonials-item { min-width: calc(50% - 15px); }
+
+  /* clients */
+
+  .clients-item { min-width: calc(17% - 0px); }
+
+
+
+  /**
+   * PORTFOLIO
+   */
+
+  .project-list { grid-template-columns: repeat(3, 1fr); }
+
+
+
+  /**
+   * BLOG
+   */
+
+  .blog-banner-box { height: 230px; }
+
+}
+
+
+
+
+
+/**
+ * responsive larger than 1250px screen
+ */
+
+@media (min-width: 1250px) {
+
+  /**
+   * RESET
+   */
+
+  body::-webkit-scrollbar { width: 20px; }
+
+  body::-webkit-scrollbar-track { background: var(--smoky-black); }
+
+  body::-webkit-scrollbar-thumb {
+    border: 5px solid var(--smoky-black);
+    background: hsla(0, 0%, 100%, 0.1);
+    border-radius: 20px;
+    box-shadow: inset 1px 1px 0 hsla(0, 0%, 100%, 0.11),
+                inset -1px -1px 0 hsla(0, 0%, 100%, 0.11);
+  }
+
+  body::-webkit-scrollbar-thumb:hover { background: hsla(0, 0%, 100%, 0.15); }
+
+  body::-webkit-scrollbar-button { height: 60px; }
+
+
+
+  /**
+   * REUSED STYLE
+   */
+
+  .sidebar, article { width: auto; }
+
+  article { min-height: 100%; }
+
+
+
+  /**
+   * MAIN
+   */
+
+  main {
+    max-width: 1400px;
+    margin-inline: auto;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 25px;
+    width: 95%
+  }
+
+  .main-content {
+    min-width: 75%;
+    width: 75%;
+    margin: 0;
+  }
+
+
+
+  /**
+   * SIDEBAR
+   */
+
+  .sidebar {
+    position: sticky;
+    top: 60px;
+    max-height: max-content;
+    height: 100%;
+    margin-bottom: 0;
+    padding-top: 60px;
+    z-index: 1;
+  }
+
+  .sidebar-info { flex-direction: column; }
+
+  .avatar-box img { width: 150px; }
+
+  .info-content .name {
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  .info-content .title { margin: auto; }
+
+  .info_more-btn { display: none; }
+
+  .sidebar-info_more {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .contacts-list { grid-template-columns: 1fr; }
+
+  .contact-info :is(.contact-link) {
+    word-break: break-all;
+    overflow: hidden;
+    text-overflow: clip;
+  }
+
+  .contact-info :is(.contact-link, time, address) {
+    --fs-7: 14px;
+    font-weight: var(--fw-300);
+  }
+
+  .separator:last-of-type {
+    margin: 15px 0;
+    opacity: 0;
+  }
+
+  .social-list { justify-content: center; }
+
+
+
+  /**
+	 * RESUME
+	 */
+
+  .timeline-text { max-width: 700px; }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Muhammad Abdullah Amjad | Flutter Mobile App, Shopify & API Expert</title>
+  <meta name="description" content="Professional Full Stack Flutter and Web Developer in Pakistan with 2+ years of experience. Expertise in Flutter app development, backend using Laravel and PHP, and problem-solving. Based in Lahore.">
+  <meta name="keywords" content="Flutter developer Pakistan, Mobile app developer Lahore, Laravel developer Pakistan, PHP developer Lahore, Full Stack developer Pakistan, Cross-platform app development, Web development Pakistan, eCommerce solutions, WordPress expert Lahore">
+  <meta name="author" content="Muhammad Abdullah Amjad">
+  <meta name="google-site-verification" content="IvBqvHTGOxDvz4SIpzaMb5PmHkIoc6zN115HPl8XSsE" />
+
+  <meta property="og:title" content="Muhammad Abdullah Amjad | Full Stack Flutter & Website Developer">
+  <meta property="og:description" content="Experienced Full Stack Flutter and Website Developer based in Pakistan. Specializing in creating robust mobile apps and web solutions.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://m-abdullah-amjad-portfolio.netlify.app/">
+  <meta property="og:image" content="https://m-abdullah-amjad-portfolio.netlify.app/assets/images/my_pic.jpg">
+  <meta property="og:locale" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Muhammad Abdullah Amjad | Full Stack Flutter & Website Developer">
+  <meta name="twitter:description" content="Pakistani developer specializing in Flutter, Laravel, and creating high-quality mobile and web applications with 2+ years of experience.">
+  <meta name="twitter:image" content="https://m-abdullah-amjad-portfolio.netlify.app/assets/images/my_pic.jpg">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://m-abdullah-amjad-portfolio.netlify.app/">
+  
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="./assets/images/A.png" type="image/x-icon">
+  
+
+    <link rel="preload" href="./assets/images/my_pic.jpg" as="image" fetchpriority="high">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+
+<body>
+
+  <!--
+    - #MAIN
+  -->
+
+  <main>
+
+    <!--
+      - #SIDEBAR
+    -->
+<style>
+  @media (max-width: 800px) {
+    .sidebar-info {
+      flex-direction: column !important; /* Stacks Image on top of Text */
+      text-align: center !important;
+      gap: 15px !important; /* Adds space between image and name */
+      padding-top: 20px;    /* Adds some breathing room at the top */
+    }
+
+    .avatar-box {
+      margin: 0 auto !important; /* Centers the image */
+    }
+
+    .info-content {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center; /* Centers the name and title */
+    }
+
+    .name {
+      white-space: normal !important; /* Allows long names to wrap */
+      word-wrap: break-word !important;
+      text-align: center !important;
+      margin-bottom: 5px !important;
+    }
+    
+    .title {
+      margin: 0 auto !important; /* Centers the title badge */
+    }
+  }
+</style>
+
+<aside class="sidebar" data-sidebar>
+
+  <div class="sidebar-info">
+
+    <figure class="avatar-box">
+      <img src="./assets/images/my.jpg" alt="Abdullah Amjad - App Developer" width="80">
+    </figure>
+
+    <div class="info-content">
+      <h1 class="name" style="font-size: 1.1rem; font-weight: 600;">
+        Muhammad Abdullah Amjad
+      </h1>
+      
+      <p class="title" style="background: #2b2b2b; padding: 5px 10px; border-radius: 8px; font-size: 11px;">
+        Flutter Mobile App, Shopify & API Expert 
+      </p>
+    </div>
+
+    <button class="info_more-btn" data-sidebar-btn>
+      <span>Show Contacts</span>
+      <ion-icon name="chevron-down"></ion-icon>
+    </button>
+
+  </div>
+
+  <div class="sidebar-info_more">
+
+    <div class="separator"></div>
+
+    <ul class="contacts-list">
+
+      <li class="contact-item">
+        <div class="icon-box">
+          <ion-icon name="mail-outline"></ion-icon>
+        </div>
+        <div class="contact-info">
+          <p class="contact-title">Email</p>
+          <a href="mailto:abdullahamjadlhr0202@gmail.com" class="contact-link" style="word-break: break-all;">abdullahamjadlhr2020@gmail.com</a>
+        </div>
+      </li>
+
+      <li class="contact-item">
+        <div class="icon-box">
+          <ion-icon name="phone-portrait-outline"></ion-icon>
+        </div>
+        <div class="contact-info">
+          <p class="contact-title">Phone</p>
+          <a href="tel:+923074060301" class="contact-link">+92 307 4060301</a>
+        </div>
+      </li>
+
+      <li class="contact-item">
+        <div class="icon-box">
+          <ion-icon name="location-outline"></ion-icon>
+        </div>
+        <div class="contact-info">
+          <p class="contact-title">Location</p>
+          <address>Lahore, Punjab, Pakistan</address>
+        </div>
+      </li>
+
+    </ul>
+
+    <div class="separator"></div>
+    
+    <a href="./assets/cv/Muhammad_Abdullah_Amjad.pdf" download class="download-cv-btn" target="_blank">
+      <ion-icon name="download-outline"></ion-icon>
+      <span>Download CV</span>
+    </a>
+    
+    <div class="separator"></div>
+    
+    <ul class="social-list">
+      <li class="social-item">
+        <a href="https://www.fiverr.com/m_abdullah_0001" class="social-link" target="_blank">
+          <img src="./assets/images/fiverr.png" alt="Fiverr" width="18" class="fiverr-icon">
+        </a>
+      </li>
+      <li class="social-item">
+        <a href="https://www.upwork.com/freelancers/~01194b9bcb2e90a986" class="social-link" target="_blank">
+          <img src="./assets/images/upwork.png" alt="Upwork" width="18" class="fiverr-icon">
+        </a>
+      </li>
+      <li class="social-item">
+        <a href="https://www.linkedin.com/in/muhammad-abdullah-amjad-dev" class="social-link" target="_blank">
+          <img src="./assets/images/linkedin.png" alt="LinkedIn" width="18" class="fiverr-icon">
+        </a>
+      </li>
+      <li class="social-item">
+        <a href="https://wa.me/923074060301" class="social-link" target="_blank">
+          <img src="./assets/images/whatsapp.png" alt="WhatsApp" width="18" class="fiverr-icon">
+        </a>
+      </li>
+      <li class="social-item">
+        <a href="https://github.com/M-Abdullah-Amjad" class="social-link" target="_blank">
+          <img src="./assets/images/github.png" alt="GitHub" width="18" class="fiverr-icon">
+        </a>
+      </li>
+    </ul>
+  </div>
+
+</aside>
+
+
+
+
+    <!--
+      - #main-content
+    -->
+
+    <div class="main-content">
+
+      <!--
+        - #NAVBAR
+      -->
+
+      <nav class="navbar">
+
+        <ul class="navbar-list">
+
+          <li class="navbar-item">
+            <button class="navbar-link  active" data-nav-link>About</button>
+          </li>
+
+          <li class="navbar-item">
+            <button class="navbar-link" data-nav-link>Resume</button>
+          </li>
+
+          <li class="navbar-item">
+            <button class="navbar-link" data-nav-link>Portfolio</button>
+          </li>
+
+          <!-- <li class="navbar-item">
+            <button class="navbar-link" data-nav-link>Blog</button>
+          </li> -->
+
+          <li class="navbar-item">
+            <button class="navbar-link" data-nav-link>Contact</button>
+          </li>
+
+        </ul>
+
+      </nav>
+
+
+
+
+
+      <!--
+        - #ABOUT
+      -->
+
+      <article class="about  active" data-page="about">
+
+        <header>
+          <h2 class="h2 article-title">About me</h2>
+        </header>
+
+<section class="about-text">
+  <h4 class="h4 article-title">Building Revenue-Generating Mobile Apps and Intelligent Backends</h4>
+  
+  <p>
+    I don’t just write code. I build <h4>business assets.</h4>With nearly 2 years of production experience as a Software Engineer, I specialize in bridging the gap between web platforms (Shopify/Laravel) and high-performance native mobile experiences (Flutter).
+  </p>
+
+  <p>
+    I help e-commerce brands and businesses stop losing customers to slow mobile webs by building dedicated apps that drive retention and sales. My focus is on creating high-performance solutions that integrate seamlessly with existing business ecosystems.
+  </p>
+
+  <h4 class="h4 service-item-title" style="margin-top: 20px;">How I Help Business Owners Scale:</h4>
+  
+  <p style="margin-bottom: 5px;"><h4>Shopify to Native Mobile (Flutter):</h4></p>
+  <p>I turn standard Shopify stores into lightning-fast iOS and Android apps.</p>
+  <ul class="service-item-text" style="padding-left: 0px; margin-bottom: 15px;">
+  <li>• Real-Time Sync: Products, inventory, and orders sync instantly via the Shopify Storefront API.</li>
+  <li>• Retention: I implement Firebase Push Notifications to recover abandoned carts and notify customers of sales, directly boosting your LTV.</li>
+  </ul>
+
+  <p style="margin-bottom: 5px;"><h4>Custom Laravel and REST API Integration:</h4></p>
+  <p>Need custom logic that Shopify can't handle? I build and integrate robust Laravel REST APIs to connect your mobile app with complex backend databases.</p>
+  <ul class="service-item-text" style="padding-left: 0px; margin-bottom: 15px;">
+    <li>• Bug Fixing and Optimization: I troubleshoot and fix existing Laravel bugs to ensure your backend runs error-free.</li>
+    <li>• Seamless Data Flow: Ensuring your app and server talk perfectly in real-time.</li>
+    <li>• AI and Automation: Integrating intelligent chatbots and automated workflows to reduce support costs.</li>
+  </ul>
+
+  <p style="margin-bottom: 5px;"><h4>Secure Payment Gateway Integration:</h4></p>
+  <p>I handle the critical "hard stuff" to ensure you get paid securely.</p>
+  <ul class="service-item-text" style="padding-left:0px; margin-bottom: 15px;">
+    <li>• Global and Local: Expert integration of Stripe, PayPal, and JazzCash.</li>
+    <li>• Security: Ensuring safe, encrypted transactions for a frictionless checkout experience.</li>
+  </ul>
+
+  <h4 class="h4 service-item-title">Technical Stack:</h4>
+  <ul class="service-item-text" style="margin-bottom: 20px;">
+    <li>• Mobile: Flutter (GetX, Provider), Dart, iOS and Android Deployment.</li>
+    <li>• Backend: Laravel (PHP), REST API Development, MySQL.</li>
+    <li>• Growth Tech: Firebase (Cloud Messaging/Notifications, Analytics, Auth).</li>
+    <li>• Integrations: Shopify APIs, Stripe/PayPal SDKs, Google Maps API.</li>
+  </ul>
+
+  <p>
+    <em>I am currently accepting select projects for Shopify-to-App conversion and Custom API integrations.</em>
+  </p>
+
+  <p style="margin-top: 10px;">
+    <h4>Let’s technicalize your business growth. Message me to discuss your project.</h4>
+  </p>
+</section>
+        <!--
+          - service
+        -->
+<section class="platform-presence">
+  <h3 class="h3 service-title">Professional Ecosystem</h3>
+  <ul class="service-list">
+
+    <li class="service-item">
+      <div class="service-icon-box">
+        <ion-icon name="logo-linkedin" style="color: #0a66c2; font-size: 32px;"></ion-icon>
+      </div>
+      <div class="service-content-box">
+        <h4 class="h4 service-item-title">LinkedIn Professional</h4>
+        <p class="service-item-text">
+          • Specialist in high-performance <strong>Flutter</strong> apps for iOS & Android.<br>
+          • Advanced state management using <strong>GetX & Provider</strong> with clean architecture.<br>
+          • <strong>Firebase Expert:</strong> Real-time DB and automated <strong>Push Notifications</strong>.
+        </p>
+        <a href="https://www.linkedin.com/in/muhammad-abdullah-amjad-dev" target="_blank" 
+           style="color: white; text-decoration: underline; font-weight: 600; font-size: 14px; margin-top: 10px; display: inline-block;">
+           Consult on LinkedIn
+        </a>
+      </div>
+    </li>
+
+    <li class="service-item">
+      <div class="service-icon-box">
+        <img src="https://cdn.worldvectorlogo.com/logos/fiverr-1.svg" width="32" alt="Fiverr">
+      </div>
+      <div class="service-content-box">
+        <h4 class="h4 service-item-title">Fiverr Gigs</h4>
+        <p class="service-item-text">
+          • Seamless <strong>Shopify-to-App conversions</strong> using the Storefront API.<br>
+          • Professional <strong>Liquid theme customization</strong> and Online Store 2.0 upgrades.<br>
+          • Custom checkout logic, 5% discount triggers, and API-driven inventory sync.
+        </p>
+        <a href="https://www.fiverr.com/m_abdullah_0001" target="_blank" 
+           style="color: white; text-decoration: underline; font-weight: 600; font-size: 14px; margin-top: 10px; display: inline-block;">
+           View Shopify Gigs
+        </a>
+      </div>
+    </li>
+
+    <li class="service-item">
+      <div class="service-icon-box">
+        <img src="https://cdn.worldvectorlogo.com/logos/upwork.svg" width="32" alt="Upwork">
+      </div>
+      <div class="service-content-box">
+        <h4 class="h4 service-item-title">Upwork Services</h4>
+        <p class="service-item-text">
+          • <strong>Mobile:</strong> Advanced <strong>Flutter</strong> dev with complex <strong>API integrations</strong>.<br>
+          • <strong>E-commerce:</strong> Deep <strong>Shopify (Liquid)</strong> & <strong>WooCommerce</strong> customization.<br>
+          • <strong>Backend:</strong> <strong>Laravel (PHP)</strong> architecture and <strong>Stripe/PayPal</strong> gateways.<br>
+          • <strong>Automation:</strong> <strong>AI Chatbots</strong> and <strong>n8n/Make.com</strong> workflows.
+        </p>
+        <a href="https://www.upwork.com/freelancers/~01194b9bcb2e90a986" target="_blank" 
+           style="color: white; text-decoration: underline; font-weight: 600; font-size: 14px; margin-top: 10px; display: inline-block;">
+           Hire for Getting Services
+        </a>
+      </div>
+    </li>
+
+  </ul>
+</section>
+
+        <section class="service">
+
+  <h3 class="h3 service-title">My Development Services</h3>
+
+  <ul class="service-list">
+
+    <li class="service-item">
+      <div class="service-icon-box">
+        <img src="./assets/images/icons8-flutter.svg" alt="Flutter Mobile Development" width="40">
+      </div>
+      <div class="service-content-box">
+        <h4 class="h4 service-item-title">Flutter Mobile Engineering</h4>
+        <p class="service-item-text">
+          • Transforming <strong>Shopify</strong> stores into high-performance native iOS/Android apps.<br>
+          • Implementing <strong>Real-time Sync</strong> for inventory, orders, and collections via Storefront API.<br>
+          • Driving user retention with automated <strong>Firebase Push Notifications</strong>.<br>
+          • Integrating secure <strong>Payment Gateways</strong> (Stripe, PayPal) with custom checkout flows.<br>
+          • Ensuring 60 FPS performance, smooth animations, and robust offline data persistence.
+        </p>
+      </div>
+    </li>
+
+    <li class="service-item">
+      <div class="service-icon-box">
+        <img src="./assets/images/laravel.png" alt="Laravel Development" width="40">
+      </div>
+      <div class="service-content-box">
+        <h4 class="h4 service-item-title">Laravel Backend Architecture</h4>
+        <p class="service-item-text">
+          • Engineering scalable <strong>RESTful APIs</strong> and secure microservices using Laravel.<br>
+          • Developing custom <strong>Admin Dashboards</strong> and Enterprise Resource Planning (ERP) systems.<br>
+          • Advanced database architecting with <strong>Eloquent ORM</strong> and optimized schema design.<br>
+          • Implementing multi-guard authentication and authorization (Sanctum/Passport).<br>
+          • Seamless integration with complex third-party services and automated webhooks.
+        </p>
+      </div>
+    </li>
+
+    <li class="service-item">
+      <div class="service-icon-box">
+        <img src="./assets/images/mysql.png" alt="MySQL Database Management" width="40">
+      </div>
+      <div class="service-content-box">
+        <h4 class="h4 service-item-title">Database Engineering (MySQL)</h4>
+        <p class="service-item-text">
+          • Advanced database normalization and high-performance schema design.<br>
+          • Crafting complex SQL queries, stored procedures, and automated database triggers.<br>
+          • Managing large-scale data migrations, integrity auditing, and disaster recovery backups.<br>
+          • <strong>Query Optimization:</strong> Indexing and performance tuning for high-traffic applications.<br>
+          • Seamless cross-platform integration between Laravel backends and Flutter mobile clients.
+        </p>
+      </div>
+    </li>
+
+    <li class="service-item">
+      <div class="service-icon-box">
+        <img src="./assets/images/custom webstie.webp" alt="Computer Science Fundamentals" width="40">
+      </div>
+      <div class="service-content-box">
+        <h4 class="h4 service-item-title">Technical Problem Solving</h4>
+        <p class="service-item-text">
+          • Mastering complex <strong>Data Structures</strong> including trees, graphs, and dynamic arrays.<br>
+          • Designing optimized algorithms with a focus on <strong>Big O</strong> time and space complexity.<br>
+          • Deep implementation of <strong>OOP Principles:</strong> Encapsulation, Abstraction, and Polymorphism.<br>
+          • Applying industry-standard design patterns to solve sophisticated engineering challenges.<br>
+          • Refactoring legacy code for improved maintainability, scalability, and performance.
+        </p>
+      </div>
+    </li>
+
+  </ul>
+
+</section>
+
+
+        <!--
+          - testimonials
+        -->
+
+        <section class="testimonials">
+
+          <h3 class="h3 testimonials-title">Testimonials</h3>
+
+          <ul class="testimonials-list has-scrollbar">
+
+            <li class="testimonials-item">
+              <div class="content-card" data-testimonials-item>
+
+                <figure class="testimonials-avatar-box">
+                  <img src="./assets/images/avatar-1.webp" alt="Emily evans" width="60" data-testimonials-avatar>
+                </figure>
+
+                <h4 class="h4 testimonials-item-title" data-testimonials-title>Mohid</h4>
+
+                <div class="testimonials-text" data-testimonials-text>
+                  <p>
+                    Abdullah handled our project as a mobile application developer perfectly—clean code, pixel-perfect design, and smooth animations. His problem-solving skills saved us so much time. A true professional!
+                  </p>
+                </div>
+
+              </div>
+            </li>
+
+            <li class="testimonials-item">
+              <div class="content-card" data-testimonials-item>
+
+                <figure class="testimonials-avatar-box">
+                  <img src="./assets/images/ahsan.png" alt="Emily evans" width="30" height="80" data-testimonials-avatar>
+                </figure>
+
+                <h4 class="h4 testimonials-item-title" data-testimonials-title>Ahsan Amir</h4>
+
+                <div class="testimonials-text" data-testimonials-text>
+                  <p>
+                    Abdullah had worked with us in developing many cross-platform applications. A true hard worker!
+                  </p>
+                </div>
+
+              </div>
+            </li>
+            
+            <!-- <li class="testimonials-item">
+              <div class="content-card" data-testimonials-item>
+
+                <figure class="testimonials-avatar-box">
+                  <img src="./assets/images/avatar-2.webp" alt="Jessica miller" width="60" data-testimonials-avatar>
+                </figure>
+
+                <h4 class="h4 testimonials-item-title" data-testimonials-title>Fatima Khan</h4>
+
+                <div class="testimonials-text" data-testimonials-text>
+                  <p>
+                    Mohid Imran transformed our WordPress site—clean design, blazing fast, and perfect responsiveness! Their work speaks for itself. Will definitely hire again, 10/10!
+                </div>
+
+              </div>
+            </li> -->
+
+            
+
+            <li class="testimonials-item">
+              <div class="content-card" data-testimonials-item>
+
+                <figure class="testimonials-avatar-box">
+                  <img src="./assets/images/avatar-4.webp" alt="Henry william" width="60" data-testimonials-avatar>
+                </figure>
+
+                <h4 class="h4 testimonials-item-title" data-testimonials-title>Zubair</h4>
+
+                <div class="testimonials-text" data-testimonials-text>
+                  <p>
+                    He took our broken Shopify store, fixed everything in 3 days, and even boosted our loading speed like magic. His frontend skills are next level—will never hire anyone else now. 110% recommend!
+                  </p>
+                </div>
+
+              </div>
+            </li>
+
+            <li class="testimonials-item">
+              <div class="content-card" data-testimonials-item>
+
+                <figure class="testimonials-avatar-box">
+                  <img src="./assets/images/avatar-1.webp" alt="Daniel lewis" width="60" data-testimonials-avatar>
+                </figure>
+
+                <h4 class="h4 testimonials-item-title" data-testimonials-title>Uzair Fayyaz</h4>
+
+                <div class="testimonials-text" data-testimonials-text>
+                  <p>
+                  MashaAllah, Abdullah rebuilt our ecommerce store with flawless precision! Their flutter/dart skills are top-notch, and they delivered faster than expected.
+                  Highly recommended for Flutter cross-platform applications and Laravel projects!
+                  </p>
+                </div>
+
+              </div>
+            </li>
+
+            <li class="testimonials-item">
+              <div class="content-card" data-testimonials-item>
+
+                <figure class="testimonials-avatar-box">
+                  <img src="./assets/images/shahzad.png" alt="Daniel lewis" width="60" height="80" data-testimonials-avatar>
+                </figure>
+
+                <h4 class="h4 testimonials-item-title" data-testimonials-title>Shahzad</h4>
+
+                <div class="testimonials-text" data-testimonials-text>
+                  <p>
+                    InshaAllah, Abdullah will continue to excel — he rebuilt our entire eCommerce platform into a high-performance Flutter application with impressive speed and precision. His command over Flutter, Dart, and Laravel backend integration is truly commendable. 
+                    I highly recommend him for any cross-platform mobile development or full-stack Laravel projects.
+                  </p>
+                </div>                
+
+              </div>
+            </li>
+
+          </ul>
+
+        </section>
+
+
+        <!--
+          - testimonials modal
+        -->
+
+        <div class="modal-container" data-modal-container>
+
+          <div class="overlay" data-overlay></div>
+
+          <section class="testimonials-modal">
+
+            <button class="modal-close-btn" data-modal-close-btn>
+              <ion-icon name="close-outline"></ion-icon>
+            </button>
+
+            <div class="modal-img-wrapper">
+              <figure class="modal-avatar-box">
+                <img src="./assets/images/avatar-1.webp" alt="Daniel lewis" width="80" data-modal-img>
+              </figure>
+
+            
+            </div>
+
+            <div class="modal-content">
+
+              <h4 class="h3 modal-title" data-modal-title>Ali Hassan</h4>
+
+              <time datetime="2021-06-14">14 Oct, 2024</time>
+
+              <div data-modal-text>
+                <p>
+                  MashaAllah, Muhammad Abdullah Amjad rebuilt our Shopify store with flawless precision! Their frontend skills are top-notch, and they delivered faster than expected.
+                  Highly recommended for WordPress and Shopify projects!
+                </p>
+              </div>
+
+            </div>
+
+          </section>
+
+        </div>
+
+
+        <!--
+          - clients
+        -->
+
+        <section class="clients">
+
+          <h3 class="h3 clients-title">Technologies I Master</h3>
+
+          <ul class="clients-list has-scrollbar">
+
+            <li class="clients-item">
+              <a href="#">
+                <img src="./assets/images/icons8-flutter.svg" alt="client logo">
+              </a>
+            </li>
+
+            <li class="clients-item">
+              <a href="#">
+                <img src="./assets/images/dart.png" alt="client logo">
+              </a>
+            </li>
+
+            <li class="clients-item">
+              <a href="#">
+                <img src="./assets/images/shopify-svgrepo-com.webp" alt="client logo">
+              </a>
+            </li>
+
+            <li class="clients-item">
+              <a href="#" style="margin-top: 33px;">
+                <img src="./assets/images/stripe.png" alt="client logo">
+              </a>
+            </li>
+
+            <li class="clients-item">
+              <a href="#">
+                <img src="./assets/images/xcode.png" alt="client logo">
+              </a>
+            </li>
+
+            <li class="clients-item">
+              <a href="#">
+                <img src="./assets/images/laravel.png" alt="client logo">
+              </a>
+            </li>
+
+            <li class="clients-item">
+              <a href="#">
+                <img src="./assets/images/php.png" alt="client logo">
+              </a>
+            </li>
+            <li class="clients-item">
+              <a href="#">
+                <img src="./assets/images/androidStudio.png" alt="client logo">
+              </a>
+            </li>
+            <li class="clients-item">
+              <a href="#">
+                <img src="./assets/images/icons8-visual-studio-60.svg" alt="client logo">
+              </a>
+            </li>
+            
+             <li class="clients-item">
+              <a href="#">
+                <img src="./assets/images/wordpress-color-svgrepo-com.webp" alt="client logo">
+              </a>
+            </li>
+
+            <li class="clients-item">
+              <a href="#">
+                <img src="./assets/images/woocommerce-icon-svgrepo-com.webp" alt="client logo">
+              </a>
+            </li>
+
+            <li class="clients-item">
+              <a href="#">
+                <img src="./assets/images/phpserver.png" alt="client logo">
+              </a>
+            </li>
+
+            <li class="clients-item">
+              <a href="#">
+                <img src="./assets/images/mysql.png" alt="client logo">
+              </a>
+            </li>
+
+            <li class="clients-item">
+              <a href="#">
+                <img src="./assets/images/python.png" alt="client logo">
+              </a>
+            </li>
+
+            <li class="clients-item">
+              <a href="#">
+                <img src="./assets/images/js-svgrepo-com.webp" alt="client logo">
+              </a>
+            </li>
+
+            <!-- <li class="clients-item">
+              <a href="#">
+                <img src="./assets/images/tailwindcss-icon-svgrepo-com.webp" alt="client logo">
+              </a>
+            </li> -->
+
+           
+            <li class="clients-item">
+              <a href="#">
+                <img src="./assets/images/html-5-svgrepo-com.webp" alt="client logo">
+              </a>
+            </li>
+
+            <li class="clients-item">
+              <a href="#">
+                <img src="./assets/images/css-3-svgrepo-com.webp" alt="client logo">
+              </a>
+            </li>
+
+            
+
+            <!-- <li class="clients-item">
+              <a href="#">
+                <img src="./assets/images/shopify-svgrepo-com.webp" alt="client logo">
+              </a>
+            </li> -->
+
+            
+
+            
+
+            <!-- <li class="clients-item">
+              <a href="#">
+                <img src="./assets/images/jquery-2.webp" alt="client logo">
+              </a>
+            </li> -->
+
+          </ul>
+
+        </section>
+
+      </article>
+
+
+
+
+
+      <!--
+        - #RESUME
+      -->
+
+      <article class="resume" data-page="resume">
+
+        <header>
+          <h2 class="h2 article-title">Resume</h2>
+        </header>
+        <a href="./assets/cv/Muhammad_Abdullah_Amjad.pdf" download class="download-cv-btn" target="_blank">
+            <ion-icon name="download-outline"></ion-icon>
+            <span>Download CV</span>
+        </a>
+
+        <section class="timeline">
+
+          <div class="title-wrapper">
+            <div class="icon-box">
+              <ion-icon name="book-outline"></ion-icon>
+            </div>
+
+            <h3 class="h3">Education</h3>
+          </div>
+
+          <ol class="timeline-list">
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">Lahore Garrison University</h4>
+              <p style="color: white;">CGPA: 3.49</p>
+              <span>2022 — Present</span>
+
+              <p class="timeline-text">
+                Bachelor’s of Science in "Computer Science"
+              </p>
+
+            </li>
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">Punjab Group of Colleges</h4>
+<p style="color: white;">Grade: A</p>
+              <span>2020-2022</span>
+
+              <p class="timeline-text">
+                FSC Pre-Engineering
+              </p>
+
+            </li>
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">Unique High School for Boys</h4>
+<p style="color: white;">Grade: A+</p>
+              <span>2018-2020</span>
+
+              <p class="timeline-text">
+                Matriculation
+              </p>
+
+            </li>
+
+          </ol>
+
+        </section>
+
+      <section class="timeline">
+
+  <div class="title-wrapper">
+    <div class="icon-box">
+      <ion-icon name="book-outline"></ion-icon>
+    </div>
+    <h3 class="h3">Experience</h3>
+  </div>
+
+  <ol class="timeline-list">
+
+    <li class="timeline-item">
+
+      <h3 class="h3 timeline-item-title" style="font-size: revert;">Best IT Solutions (Senior Software Engineer)</h3>
+      <span>July 2024 – Present</span>
+
+      <p class="timeline-text">
+        As a core developer in an Agile environment, I specialized in full-stack mobile application development,
+        focusing on high-performance <strong>Flutter</strong> solutions and robust <strong>Laravel-based</strong> backends.
+      </p>
+
+      <p class="timeline-text">
+        <h4 class="h4 timeline-item-title" style="margin-bottom: -4px;margin-top: 8px;">Mobile Application Development & E-commerce:</h4>
+      </p>
+      <ul class="timeline-text">
+        <li><strong>Led Flutter development for a European Car Parking System</strong> used by 200+ businesses, optimizing UI and backend flow to reduce parking time by <strong>25%</strong>.</li>
+        <li>Engineered the <strong>NexComfort E-Commerce App</strong> integrating <strong>WooCommerce API</strong> and <strong>Stripe</strong> for payments, handling <strong>500+ monthly orders</strong>.</li>
+        <li>Built the <strong>BazaarNest E-Commerce App</strong> using Flutter, <strong>GetX</strong>, <strong>Firebase</strong>, and <strong>Stripe</strong> for improved scalability.</li>
+        <li>Developed the <strong>AchhaeMart store app</strong> integrated with <strong>Shopify APIs</strong> and a custom Laravel backend.</li>
+        <li>Designed a <strong>Hospital Management System (HIMS)</strong> and the public-facing <em>"Hafiz Ahmed Hussain Qadri"</em> app in Flutter.</li>
+      </ul>
+
+      <p class="timeline-text">
+        <h4 class="h4 timeline-item-title" style="margin-bottom: -4px;margin-top: 8px;">Backend Development, APIs, and AI Integration:</h4>
+      </p>
+      <ul class="timeline-text">
+        <li>Co-developed a web-based Car Parking System using <strong>Laravel, PHP, MySQL</strong> with secure admin/user modules.</li>
+        <li>Built a <strong>Temporary Email Generator</strong> (Laravel web app) and its corresponding Flutter app.</li>
+        <li>Integrated <strong>AI Chatbots using Botpress</strong> for automated customer support and backend API handling.</li>
+      </ul>
+
+      <p class="timeline-text">
+        <h4 class="h4 timeline-item-title" style="margin-bottom: -4px;margin-top: 8px;">Web Performance & Optimization:</h4>
+      </p>
+      <ul class="timeline-text">
+        <li>Launched <strong>HuttiStore (WordPress)</strong>, achieving <strong>30% faster load times</strong> via caching and media optimization.</li>
+        <li>Optimized apps, improved backend logic, and contributed to successful Agile sprint deliveries.</li>
+      </ul>
+
+    </li>
+
+    <li class="timeline-item">
+
+      <h3 class="h3 timeline-item-title" style="font-size: revert;">TheCodev LTD, UK (Mobile Application Developer)</h3>
+      <span>May 2025 – Present</span>
+
+      <p class="timeline-text"><h4 class="h4 timeline-item-title" style="margin-bottom: -4px;margin-top: 8px;" >Achievements:</h4></p>
+      <ul class="timeline-text">
+        <li>Google Cybersecurity Professional (Coursera, 2025).</li>
+        <li>Google AI Automation Professional (Coursera, 2025).</li>
+        <li>Worked on mini projects and daily engineering tasks.</li>
+      </ul>
+
+    </li>
+
+    <li class="timeline-item">
+
+      <h3 class="h3 timeline-item-title" style="font-size: revert;">Freelance Mobile App Developer</h3>
+      <span>April 2024 – June 2024</span>
+
+      <p class="timeline-text"><h4 class="h4 timeline-item-title" style="margin-bottom: -4px;margin-top: 8px;" >Flutter Projects:</h4></p>
+      <ul class="timeline-text">
+        <li>Developed multiple Flutter applications with clean UI and optimized performance.</li>
+        <li>Built a multi-language translator and currency converter using real-time APIs.</li>
+        <li>Integrated secure Stripe payment gateway for smooth in-app transactions.</li>
+      </ul>
+
+    </li>
+
+  </ol>
+
+</section>
+
+        
+        
+
+<section class="skill">
+
+  <h3 class="h3 skills-title">My skills</h3>
+
+  <ul class="skills-list content-card">
+    
+    <li class="skills-item">
+      <div class="title-wrapper">
+        <h5 class="h5">Flutter (GetX, Provider) / Dart</h5>
+        <data value="90">90%</data>
+      </div>
+      <div class="skill-progress-bg">
+        <div class="skill-progress-fill" data-progress="90%"></div>
+      </div>
+    </li>
+
+    <li class="skills-item">
+      <div class="title-wrapper">
+        <h5 class="h5">React Native / Node.js</h5>
+        <data value="65">70%</data>
+      </div>
+      <div class="skill-progress-bg">
+        <div class="skill-progress-fill" data-progress="70%"></div>
+      </div>
+    </li>
+    
+    <li class="skills-item">
+      <div class="title-wrapper">
+        <h5 class="h5">Laravel</h5>
+        <data value="78">78%</data>
+      </div>
+      <div class="skill-progress-bg">
+        <div class="skill-progress-fill" data-progress="78%"></div>
+      </div>
+    </li>
+
+    <li class="skills-item">
+      <div class="title-wrapper">
+        <h5 class="h5">REST APIs & Integration (PHP)</h5>
+        <data value="60">85%</data>
+      </div>
+      <div class="skill-progress-bg">
+        <div class="skill-progress-fill" data-progress="85%"></div>
+      </div>
+    </li>
+    
+    <li class="skills-item">
+      <div class="title-wrapper">
+        <h5 class="h5">Database (MySQL/MongoDB/Firebase)</h5>
+        <data value="80">80%</data>
+      </div>
+      <div class="skill-progress-bg">
+        <div class="skill-progress-fill" data-progress="80%"></div>
+      </div>
+    </li>
+    
+    <li class="skills-item">
+      <div class="title-wrapper">
+        <h5 class="h5">E-commerce & Payments (Stripe, Shopify, Woo)</h5>
+        <data value="75">75%</data>
+      </div>
+      <div class="skill-progress-bg">
+        <div class="skill-progress-fill" data-progress="75%"></div>
+      </div>
+    </li>
+
+    <li class="skills-item">
+      <div class="title-wrapper">
+        <h5 class="h5">AI Chatbots (Botpress, NLP)</h5>
+        <data value="81">81%</data>
+      </div>
+      <div class="skill-progress-bg">
+        <div class="skill-progress-fill" data-progress="81%"></div>
+      </div>
+    </li>
+    
+    <li class="skills-item">
+      <div class="title-wrapper">
+        <h5 class="h5">Frontend / Web Dev</h5>
+        <data value="65">65%</data>
+      </div>
+      <div class="skill-progress-bg">
+        <div class="skill-progress-fill" data-progress="65%"></div>
+      </div>
+    </li>
+
+    <li class="skills-item">
+      <div class="title-wrapper">
+        <h5 class="h5">Object Oriented Programming</h5>
+        <data value="80">80%</data>
+      </div>
+      <div class="skill-progress-bg">
+        <div class="skill-progress-fill" data-progress="80%"></div>
+      </div>
+    </li>
+
+    <li class="skills-item">
+      <div class="title-wrapper">
+        <h5 class="h5">Data Structures & Algorithms</h5>
+        <data value="75">75%</data>
+      </div>
+      <div class="skill-progress-bg">
+        <div class="skill-progress-fill" data-progress="75%"></div>
+      </div>
+    </li>
+    
+  </ul>
+
+</section>
+
+      </article>
+
+
+
+
+
+      <!--
+        - #PORTFOLIO
+      -->
+
+<article class="portfolio" data-page="portfolio">
+
+  <header>
+    <h2 class="h2 article-title">Portfolio</h2>
+  </header>
+
+  <section class="projects">
+
+    <ul class="filter-list">
+      <li class="filter-item">
+        <button class="active" data-filter-btn data-select-item>All</button>
+      </li>
+      <li class="filter-item">
+        <button data-filter-btn data-select-item>Flutter Development</button>
+      </li>
+      <li class="filter-item">
+        <button data-filter-btn data-select-item>Laravel Development</button>
+      </li>
+      <li class="filter-item">
+        <button data-filter-btn data-select-item>Web/Other Development</button>
+      </li>
+      <li class="filter-item">
+        <button data-filter-btn data-select-item>Academic Projects</button>
+      </li>
+    </ul>
+
+    <div class="filter-select-box">
+      <button class="filter-select" data-select>
+        <div class="select-value" data-selecct-value>Select category</div>
+        <div class="select-icon">
+          <ion-icon name="chevron-down"></ion-icon>
+        </div>
+      </button>
+
+      <ul class="select-list">
+        <li class="select-item">
+          <button data-select-item>All</button>
+        </li>
+        <li class="select-item">
+          <button data-select-item>Flutter Development</button>
+        </li>
+        <li class="select-item">
+          <button data-select-item>Laravel Development</button>
+        </li>
+        <li class="select-item">
+          <button data-select-item>Web/Other Development</button>
+        </li>
+        <li class="select-item">
+          <button data-select-item>Academic Projects</button>
+        </li>
+      </ul>
+
+    </div>
+
+    <ul class="project-list">
+      
+      <li class="project-item active" data-filter-item data-category="Flutter Development">
+        <a href="#">
+          <figure class="project-img">
+            <div class="project-item-icon-box">
+              <ion-icon name="car-sport-outline"></ion-icon>
+            </div>
+            </figure>
+          <h3 class="project-title">European Car Parking System App</h3>
+          <p class="project-category">Flutter, Optimized UI/Backend, 25% Time Cut</p>
+        </a>
+      </li>
+
+      <li class="project-item active" data-filter-item data-category="Flutter Development">
+        <a href="#">
+          <figure class="project-img">
+            <div class="project-item-icon-box">
+              <ion-icon name="car-sport-outline"></ion-icon>
+            </div>
+            </figure>
+          <h3 class="project-title">Hafiz Ahmad Hussain Qadri Flutter App</h3>
+          <p class="project-category">Flutter, Firebase, Deployed on play store</p>
+        </a>
+      </li>
+      
+      
+      <li class="project-item active" data-filter-item data-category="Flutter Development">
+        <a href="#">
+          <figure class="project-img">
+            <div class="project-item-icon-box">
+              <ion-icon name="cart-outline"></ion-icon>
+            </div>
+            </figure>
+          <h3 class="project-title">NexComfort E-Commerce App</h3>
+          <p class="project-category">Flutter, WooCommerce API, Stripe, 500+ Orders</p>
+        </a>
+      </li>
+
+      <li class="project-item active" data-filter-item data-category="Flutter Development">
+        <a href="#">
+          <figure class="project-img">
+            <div class="project-item-icon-box">
+              <ion-icon name="storefront-outline"></ion-icon>
+            </div>
+            </figure>
+          <h3 class="project-title">AchhaeMart Store App</h3>
+          <p class="project-category">Flutter, Shopify API Integration, Laravel Backend</p>
+        </a>
+      </li>
+
+      <li class="project-item active" data-filter-item data-category="Flutter Development">
+        <a href="#">
+          <figure class="project-img">
+            <div class="project-item-icon-box">
+              <ion-icon name="storefront-outline"></ion-icon>
+            </div>
+            </figure>
+          <h3 class="project-title">BazaarNest E-Commerce App</h3>
+          <p class="project-category">Flutter, GetX, Firebase, Stripe, Scalable</p>
+        </a>
+      </li>
+      
+      <li class="project-item active" data-filter-item data-category="Flutter Development">
+        <a href="#">
+          <figure class="project-img">
+            <div class="project-item-icon-box">
+              <ion-icon name="medkit-outline"></ion-icon>
+            </div>
+            </figure>
+          <h3 class="project-title">Hospital Management System (HIMS) App</h3>
+          <p class="project-category">Flutter, Laravel API (Full-Stack)</p>
+        </a>
+      </li>
+
+      <li class="project-item active" data-filter-item data-category="Flutter Development">
+        <a href="#">
+          <figure class="project-img">
+            <div class="project-item-icon-box">
+              <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
+            </div>
+            </figure>
+          <h3 class="project-title">RoadBotX (AI Chatbot)</h3>
+          <p class="project-category">Flutter, AI-Powered Traffic & Safety Guidance</p>
+        </a>
+      </li>
+      
+      <li class="project-item active" data-filter-item data-category="Flutter Development">
+        <a href="#">
+          <figure class="project-img">
+            <div class="project-item-icon-box">
+              <ion-icon name="briefcase-outline"></ion-icon>
+            </div>
+            </figure>
+          <h3 class="project-title">Freelance Flutter Group Projects</h3>
+          <p class="project-category">Login System, Translator, Currency Converter, Stripe</p>
+        </a>
+      </li>
+      
+      <li class="project-item active" data-filter-item data-category="Laravel Development">
+        <a href="#">
+          <figure class="project-img">
+            <div class="project-item-icon-box">
+              <ion-icon name="car-sport-outline"></ion-icon>
+            </div>
+            </figure>
+          <h3 class="project-title">Laravel Car Parking Website</h3>
+          <p class="project-category">Laravel, PHP, MySQL Backend (Web)</p>
+        </a>
+      </li>
+
+      <li class="project-item active" data-filter-item data-category="Laravel Development">
+        <a href="#">
+          <figure class="project-img">
+            <div class="project-item-icon-box">
+              <ion-icon name="mail-unread-outline"></ion-icon>
+            </div>
+            </figure>
+          <h3 class="project-title">Temporary Email Generator</h3>
+          <p class="project-category">Laravel Web App, Automated Communication</p>
+        </a>
+      </li>
+      
+      <li class="project-item active" data-filter-item data-category="Laravel Development">
+        <a href="#">
+          <figure class="project-img">
+            <div class="project-item-icon-box">
+              <ion-icon name="hand-right-outline"></ion-icon>
+            </div>
+            </figure>
+          <h3 class="project-title">Helping Hand (NGO) System</h3>
+          <p class="project-category">Laravel, MySQL (Online Client Project)</p>
+        </a>
+      </li>
+      
+
+      <li class="project-item active" data-filter-item data-category="Web/Other Development">
+        <a href="#">
+          <figure class="project-img">
+            <div class="project-item-icon-box">
+              <ion-icon name="chatbox-ellipses-outline"></ion-icon>
+            </div>
+          </figure>
+          <h3 class="project-title">AI Chatbots Integration (Botpress)</h3>
+          <p class="project-category">Botpress, Automated Customer Service</p>
+        </a>
+      </li>
+
+      <li class="project-item active" data-filter-item data-category="Web/Other Development">
+        <a href="#">
+          <figure class="project-img">
+            <div class="project-item-icon-box">
+              <ion-icon name="restaurant-outline"></ion-icon>
+            </div>
+          </figure>
+          <h3 class="project-title">AI Recipe App (Client Project)</h3>
+          <p class="project-category">Integrated Spoonacular API, Caching for 20% cost reduction</p>
+        </a>
+      </li>
+
+      <li class="project-item active" data-filter-item data-category="Web/Other Development">
+        <a href="#">
+          <figure class="project-img">
+            <div class="project-item-icon-box">
+              <ion-icon name="speedometer-outline"></ion-icon>
+            </div>
+          </figure>
+          <h3 class="project-title">HuttiStore E-commerce Site</h3>
+          <p class="project-category">WordPress, Caching and Optimization (30% faster loads)</p>
+        </a>
+      </li>
+      
+      <li class="project-item active" data-filter-item data-category="Web/Other Development">
+        <a href="#">
+          <figure class="project-img">
+            <div class="project-item-icon-box">
+              <ion-icon name="home-outline"></ion-icon>
+            </div>
+          </figure>
+          <h3 class="project-title">Real-estate Website</h3>
+          <p class="project-category">Frontend Development</p>
+        </a>
+      </li>
+      <li class="project-item active" data-filter-item data-category="Web/Other Development">
+        <a href="#">
+          <figure class="project-img">
+            <div class="project-item-icon-box">
+              <ion-icon name="mail-outline"></ion-icon>
+            </div>
+          </figure>
+          <h3 class="project-title">E-mail Validator</h3>
+          <p class="project-category">Frontend Development (API)</p>
+        </a>
+      </li>
+      <li class="project-item active" data-filter-item data-category="Web/Other Development">
+        <a href="#">
+          <figure class="project-img">
+            <div class="project-item-icon-box">
+              <ion-icon name="briefcase-outline"></ion-icon>
+            </div>
+          </figure>
+          <h3 class="project-title">Web Development Agency Site</h3>
+          <p class="project-category">WordPress Development</p>
+        </a>
+      </li>
+      
+
+      <li class="project-item active" data-filter-item data-category="Academic Projects">
+        <a href="#">
+          <figure class="project-img">
+            <div class="project-item-icon-box">
+              <ion-icon name="analytics-outline"></ion-icon>
+            </div>
+            </figure>
+          <h3 class="project-title">Final Year Project: D-AURA</h3>
+          <p class="project-category">Donation Auditing System (Flutter, Nest.js, React)</p>
+        </a>
+      </li>
+
+      <li class="project-item active" data-filter-item data-category="Academic Projects">
+        <a href="#">
+          <figure class="project-img">
+            <div class="project-item-icon-box">
+              <ion-icon name="wallet-outline"></ion-icon>
+            </div>
+            </figure>
+          <h3 class="project-title">Monthly Expense Management System</h3>
+          <p class="project-category">React (Web Frontend), Group Project</p>
+        </a>
+      </li>
+
+      <li class="project-item active" data-filter-item data-category="Academic Projects">
+        <a href="#">
+          <figure class="project-img">
+            <div class="project-item-icon-box">
+              <ion-icon name="server-outline"></ion-icon>
+            </div>
+            </figure>
+          <h3 class="project-title">Secure Network Infrastructure Design</h3>
+          <p class="project-category">Cisco Packet Tracer, Computer Networks Final Project</p>
+        </a>
+      </li>
+      
+      <li class="project-item active" data-filter-item data-category="Academic Projects">
+        <a href="#">
+          <figure class="project-img">
+            <div class="project-item-icon-box">
+              <ion-icon name="bank-outline"></ion-icon>
+            </div>
+            </figure>
+          <h3 class="project-title">Banking System</h3>
+          <p class="project-category">OOP Final Project</p>
+        </a>
+      </li>
+      
+      <li class="project-item active" data-filter-item data-category="Academic Projects">
+        <a href="#">
+          <figure class="project-img">
+            <div class="project-item-icon-box">
+              <ion-icon name="barbell-outline"></ion-icon>
+            </div>
+            </figure>
+          <h3 class="project-title">Gym Management System</h3>
+          <p class="project-category">Database Final Project (MySQL)</p>
+        </a>
+      </li>
+      
+    </ul>
+
+  </section>
+
+</article>
+
+
+      <!-- <div style="display:none;"> -->
+        <!-- Pakistan -->
+        <!-- <p>Shopify developer in Lahore | WordPress expert in Pakistan</p> -->
+        
+        <!-- UK/Canada/USA -->
+        <!-- <p>Hire freelance Shopify developer for UK/USA/Canada clients</p> -->
+        
+        <!-- Middle East -->
+        <!-- <p>Top Dubai & Saudi Arabia eCommerce developer | Remote WordPress specialist</p> -->
+        
+        <!-- Europe -->
+        <!-- <p>Denmark-based businesses: Affordable Shopify stores with fast loading</p> -->
+      <!-- </div> -->
+
+
+      <!--
+        - #BLOG
+      -->
+
+      <!-- <article class="blog" data-page="blog">
+
+        <header>
+          <h2 class="h2 article-title">Blog</h2>
+        </header>
+
+        <section class="blog-posts">
+
+          <ul class="blog-posts-list">
+
+            <li class="blog-post-item">
+              <a href="#">
+
+                <figure class="blog-banner-box">
+                  <img src="./assets/images/blog-1.jpg" alt="Design conferences in 2022" loading="lazy">
+                </figure>
+
+                <div class="blog-content">
+
+                  <div class="blog-meta">
+                    <p class="blog-category">Design</p>
+
+                    <span class="dot"></span>
+
+                    <time datetime="2022-02-23">Fab 23, 2022</time>
+                  </div>
+
+                  <h3 class="h3 blog-item-title">Design conferences in 2022</h3>
+
+                  <p class="blog-text">
+                    Veritatis et quasi architecto beatae vitae dicta sunt, explicabo.
+                  </p>
+
+                </div>
+
+              </a>
+            </li>
+
+            <li class="blog-post-item">
+              <a href="#">
+
+                <figure class="blog-banner-box">
+                  <img src="./assets/images/blog-2.jpg" alt="Best fonts every designer" loading="lazy">
+                </figure>
+
+                <div class="blog-content">
+
+                  <div class="blog-meta">
+                    <p class="blog-category">Design</p>
+
+                    <span class="dot"></span>
+
+                    <time datetime="2022-02-23">Fab 23, 2022</time>
+                  </div>
+
+                  <h3 class="h3 blog-item-title">Best fonts every designer</h3>
+
+                  <p class="blog-text">
+                    Sed ut perspiciatis, nam libero tempore, cum soluta nobis est eligendi.
+                  </p>
+
+                </div>
+
+              </a>
+            </li>
+
+            <li class="blog-post-item">
+              <a href="#">
+
+                <figure class="blog-banner-box">
+                  <img src="./assets/images/blog-3.jpg" alt="Design digest #80" loading="lazy">
+                </figure>
+
+                <div class="blog-content">
+
+                  <div class="blog-meta">
+                    <p class="blog-category">Design</p>
+
+                    <span class="dot"></span>
+
+                    <time datetime="2022-02-23">Fab 23, 2022</time>
+                  </div>
+
+                  <h3 class="h3 blog-item-title">Design digest #80</h3>
+
+                  <p class="blog-text">
+                    Excepteur sint occaecat cupidatat no proident, quis nostrum exercitationem ullam corporis suscipit.
+                  </p>
+
+                </div>
+
+              </a>
+            </li>
+
+            <li class="blog-post-item">
+              <a href="#">
+
+                <figure class="blog-banner-box">
+                  <img src="./assets/images/blog-4.jpg" alt="UI interactions of the week" loading="lazy">
+                </figure>
+
+                <div class="blog-content">
+
+                  <div class="blog-meta">
+                    <p class="blog-category">Design</p>
+
+                    <span class="dot"></span>
+
+                    <time datetime="2022-02-23">Fab 23, 2022</time>
+                  </div>
+
+                  <h3 class="h3 blog-item-title">UI interactions of the week</h3>
+
+                  <p class="blog-text">
+                    Enim ad minim veniam, consectetur adipiscing elit, quis nostrud exercitation ullamco laboris nisi.
+                  </p>
+
+                </div>
+
+              </a>
+            </li>
+
+            <li class="blog-post-item">
+              <a href="#">
+
+                <figure class="blog-banner-box">
+                  <img src="./assets/images/blog-5.jpg" alt="The forgotten art of spacing" loading="lazy">
+                </figure>
+
+                <div class="blog-content">
+
+                  <div class="blog-meta">
+                    <p class="blog-category">Design</p>
+
+                    <span class="dot"></span>
+
+                    <time datetime="2022-02-23">Fab 23, 2022</time>
+                  </div>
+
+                  <h3 class="h3 blog-item-title">The forgotten art of spacing</h3>
+
+                  <p class="blog-text">
+                    Maxime placeat, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                  </p>
+
+                </div>
+
+              </a>
+            </li>
+
+            <li class="blog-post-item">
+              <a href="#">
+
+                <figure class="blog-banner-box">
+                  <img src="./assets/images/blog-6.jpg" alt="Design digest #79" loading="lazy">
+                </figure>
+
+                <div class="blog-content">
+
+                  <div class="blog-meta">
+                    <p class="blog-category">Design</p>
+
+                    <span class="dot"></span>
+
+                    <time datetime="2022-02-23">Fab 23, 2022</time>
+                  </div>
+
+                  <h3 class="h3 blog-item-title">Design digest #79</h3>
+
+                  <p class="blog-text">
+                    Optio cumque nihil impedit uo minus quod maxime placeat, velit esse cillum.
+                  </p>
+
+                </div>
+
+              </a>
+            </li>
+
+          </ul>
+
+        </section>
+
+      </article> -->
+
+
+
+
+
+      <!--
+        - #CONTACT
+      -->
+
+      <article class="contact" data-page="contact">
+
+        <header>
+          <h2 class="h2 article-title">Contact</h2>
+        </header>
+
+        <section class="mapbox" data-mapbox>
+          <figure>
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13619.329538584245!2d74.4315578!3d31.5910214!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3919103a2c38ea9d%3A0x37798de006004d2!2sAl%20Raheem%20Garden%2C%20Lahore%2C%20Punjab!5e0!3m2!1sen!2s!4v1714918121234!5m2!1sen!2s"
+              width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </figure>
+        </section>
+        
+
+        <section class="contact-form">
+
+          <h3 class="h3 form-title">Contact Form</h3>
+
+          <form action="https://api.web3forms.com/submit" method="POST" class="form" data-form>
+            <input type="hidden" name="access_key" value= 9b69be1d-c535-4266-af52-605af1f8c988 >
+
+            <div class="input-wrapper">
+              <input type="text" name="fullname" class="form-input" placeholder="Full name" required data-form-input>
+
+              <input type="email" name="email" class="form-input" placeholder="Email address" required data-form-input>
+            </div>
+
+            <textarea name="message" class="form-input" placeholder="Your Message" required data-form-input></textarea>
+
+            <button class="form-btn" type="submit" disabled data-form-btn>
+              <ion-icon name="paper-plane"></ion-icon>
+              <span>Send Message</span>
+            </button>
+
+          </form>
+
+        </section>
+
+      </article>
+
+    </div>
+
+  </main>
+
+
+
+
+
+
+  <!--
+    - custom js link
+  -->
+  <script src="./assets/js/script.js" ></script>
+
+  <!--
+    - ionicon link
+  -->
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+</body>
+
+</html>
