@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Muhammad Abdullah Amjad | System Integration & API Engineer</title>
-  <meta name="description" content="Muhammad Abdullah Amjad — System Integration & API Engineer specializing in payment integrations, REST APIs, ASP.NET Core, webhooks, backend systems and Flutter integrations.">
+  <title>Muhammad Abdullah Amjad | Software Engineer &amp; System Integration Specialist</title>
+  <meta name="description" content="Muhammad Abdullah Amjad — Software Engineer, .NET Developer and System Integration Specialist working with REST APIs, webhooks, C#, ASP.NET Core and SQL.">
   <meta name="author" content="Muhammad Abdullah Amjad">
   <meta name="theme-color" content="#f6f5f0">
-  <meta property="og:title" content="Muhammad Abdullah Amjad | System Integration & API Engineer">
-  <meta property="og:description" content="I make systems talk — APIs, payments, backend services and integrations.">
+  <meta property="og:title" content="Muhammad Abdullah Amjad | Software Engineer &amp; System Integration Specialist">
+  <meta property="og:description" content="Software Engineer working on REST APIs, webhooks, .NET backends and system integrations.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://m-abdullah-amjad-portfolio.netlify.app/">
-  <meta property="og:image" content="https://m-abdullah-amjad-portfolio.netlify.app/assets/images/my_pic.jpg">
+  <meta property="og:image" content="https://m-abdullah-amjad-portfolio.netlify.app/assets/images/my.jpeg">
   <link rel="canonical" href="https://m-abdullah-amjad-portfolio.netlify.app/">
-  <link rel="icon" href="./assets/images/A.png" type="image/png">
+  <link rel="icon" href="./assets/images/a.png" type="image/png">
 
   <style>
     /* ===== CSS VARIABLES & CORE SETUP ===== */
@@ -754,6 +754,82 @@ a:focus-visible, button:focus-visible {
 }
 </style>
 
+<style id="v3-enhancements">
+/* Role rotator */
+.role-line{display:flex;align-items:center;gap:10px;margin:-10px 0 22px;font-size:clamp(1rem,1.8vw,1.3rem);font-weight:750;letter-spacing:-.01em}
+.role-line .role-label{color:var(--muted);font-weight:600}
+.role-text{color:var(--ink);border-right:2px solid var(--accent);padding-right:4px;white-space:nowrap;animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{border-color:transparent}}
+/* Stats strip */
+.stats{padding:56px 0 20px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{position:relative;padding:26px 24px;border:1px solid var(--line);border-radius:24px;background:#fff;overflow:hidden;transition:.45s var(--ease)}
+.stat:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 25px 60px rgba(255,90,54,.12)}
+.stat::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--accent);transition:width 1.4s var(--ease)}
+.stat.visible::after{width:100%}
+.stat-num{font-size:clamp(2.2rem,4vw,3.4rem);font-weight:850;letter-spacing:-.06em;line-height:1}
+.stat-num small{font-size:.45em;color:var(--accent);margin-left:2px}
+.stat-label{margin-top:10px;color:var(--muted);font-size:.85rem;line-height:1.5}
+/* Timeline accent on experience */
+.experience{position:relative}
+.experience-row{position:relative}
+.experience-row::before{content:"";position:absolute;left:-14px;top:34px;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px rgba(255,90,54,.15);transform:scale(0);transition:transform .6s var(--ease-bounce) .3s}
+.experience.visible .experience-row::before{transform:scale(1)}
+/* Certifications */
+.certs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px}
+.cert{padding:20px;border:1px solid var(--line);border-radius:20px;background:#fff;transition:.4s var(--ease)}
+.cert:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 18px 40px rgba(255,90,54,.12)}
+.cert i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;font-style:normal;margin-bottom:12px;transition:.4s var(--ease)}
+.cert:hover i{background:var(--accent);transform:rotate(-10deg)}
+.cert strong{display:block;font-size:.92rem;letter-spacing:-.01em}
+.cert span{display:block;color:var(--muted);font-size:.78rem;margin-top:4px}
+.certs-title{margin:56px 0 0;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
+/* Terminal typing */
+#typed-response > div{opacity:0;transform:translateX(-6px);transition:opacity .35s ease,transform .35s ease}
+#typed-response > div.shown{opacity:1;transform:none}
+@media (max-width:1000px){.stats-grid{grid-template-columns:repeat(2,1fr)}.certs{grid-template-columns:1fr}}
+@media (max-width:700px){.experience-row::before{display:none}.role-line{flex-wrap:wrap;gap:4px}}
+@media (prefers-reduced-motion: reduce){#typed-response > div{opacity:1;transform:none}}
+
+/* Spotlight */
+.spot-wrap{padding:18px 0 40px}
+.spot{position:relative;overflow:hidden;border-radius:36px;background:var(--ink);color:#fff;padding:56px 50px;isolation:isolate}
+.spot::before{content:"";position:absolute;width:560px;height:560px;right:-160px;top:-260px;border-radius:50%;background:radial-gradient(circle,rgba(255,90,54,.35),transparent 65%);z-index:-1;animation:pulse 6s infinite alternate}
+.spot h2{margin:16px 0 14px;font-size:clamp(2.2rem,4.8vw,4.4rem);line-height:.95;letter-spacing:-.06em;max-width:900px}
+.spot h2 span{color:var(--accent)}
+.spot p{color:rgba(255,255,255,.66);max-width:640px;font-size:1.05rem;line-height:1.7}
+.spot-eyebrow{color:rgba(255,255,255,.7)}
+.spot-eyebrow::before{display:none}
+.spot-steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:38px}
+.spot-steps::before{content:"";position:absolute;left:4%;right:4%;top:36px;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.6}
+.spot-step{position:relative;padding:22px;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:rgba(255,255,255,.05);backdrop-filter:blur(6px);transition:.4s var(--ease)}
+.spot-step:hover{transform:translateY(-6px);border-color:var(--accent);background:rgba(255,90,54,.10)}
+.spot-step i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-style:normal;font-size:.7rem;font-weight:800;margin-bottom:14px;box-shadow:0 0 0 6px rgba(255,90,54,.18)}
+.spot-step strong{display:block;font-size:1.05rem}
+.spot-step span{display:block;margin-top:6px;color:rgba(255,255,255,.6);font-size:.84rem;line-height:1.55}
+/* Experience accordion */
+.xp{display:flex;flex-direction:column;gap:12px}
+.xp-card{border:1px solid var(--line);border-radius:22px;background:#fff;transition:.4s var(--ease);overflow:hidden}
+.xp-card:hover{border-color:rgba(255,90,54,.5);box-shadow:0 18px 45px rgba(16,16,15,.06)}
+.xp-card.current{border-color:var(--accent);box-shadow:0 22px 55px rgba(255,90,54,.14)}
+.xp-card summary{position:relative;list-style:none;cursor:pointer;padding:22px 64px 22px 24px}
+.xp-card summary::-webkit-details-marker{display:none}
+.xp-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.xp-head time{color:var(--muted);font-size:.76rem;font-weight:650}
+.xp-badge{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;background:rgba(255,90,54,.1);color:var(--accent);font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.xp-badge.muted{background:var(--surface-2);color:var(--muted)}
+.xp-card h3{margin:10px 0 4px;font-size:1.2rem;letter-spacing:-.025em}
+.xp-org{color:var(--muted);font-size:.86rem;font-weight:600}
+.xp-toggle{position:absolute;right:20px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font-size:1.1rem;transition:.35s var(--ease)}
+.xp-card[open] .xp-toggle{transform:translateY(-50%) rotate(45deg);background:var(--accent)}
+.xp-body{padding:0 24px 24px;animation:xpIn .45s var(--ease)}
+.xp-body ul{margin:0;padding-left:18px;color:var(--muted);font-size:.9rem;line-height:1.7}
+.xp-body li::marker{color:var(--accent)}
+.xp-body .tags{margin-top:16px}
+@keyframes xpIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media (max-width:1000px){.spot-steps{grid-template-columns:repeat(2,1fr)}.spot-steps::before{display:none}}
+@media (max-width:700px){.spot{padding:38px 22px;border-radius:26px}.spot-steps{grid-template-columns:1fr}}
+</style>
 </head>
 
 <body>
@@ -771,11 +847,11 @@ a:focus-visible, button:focus-visible {
     </div>
     <div class="nav-links" id="navLinks">
       <a href="#work">Work</a>
-      <a href="#services">Services</a>
+      <a href="#services">Skills</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </div>
-    <a href="#contact" class="nav-cta"><span class="availability-dot"></span> Let's talk ↗</a>
+    <a href="#contact" class="nav-cta">Contact ↗</a>
   </nav>
 
   <main>
@@ -783,32 +859,33 @@ a:focus-visible, button:focus-visible {
     <section class="hero section" id="home">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="eyebrow reveal">System Integration · API · Payments</div>
+          <div class="eyebrow reveal">Software Engineer · .NET · System Integration</div>
           <h1 class="reveal delay-1">I make<br>systems <span class="accent">talk.</span></h1>
-          <p class="hero-sub reveal delay-2">I build reliable connections between payment gateways, third-party APIs, backend services and applications — turning complicated integration problems into clean digital flows.</p>
+          <div class="role-line reveal delay-1"><span class="role-label">Muhammad Abdullah Amjad —</span><span class="role-text" id="roleText">Software Engineer</span></div>
+          <p class="hero-sub reveal delay-2">I'm a Software Engineer working on REST APIs, webhooks, authentication flows and the integrations that let separate systems exchange data reliably.</p>
           
           <!-- NEW: Client Magnet - System Health / Reliability Indicator -->
           <div class="health-widget reveal delay-2">
             <div class="health-row">
-              <div class="status-indicator pulse"></div>
-              <span>Webhooks & Callbacks</span>
-              <span class="health-val">ONLINE</span>
+              <div class="status-indicator"></div>
+              <span>Current role</span>
+              <span class="health-val">Implementation Engineer</span>
             </div>
             <div class="health-row">
-              <div class="status-indicator blue pulse"></div>
-              <span>API Gateway</span>
-              <span class="health-val">24ms Latency</span>
+              <div class="status-indicator blue"></div>
+              <span>Focus</span>
+              <span class="health-val">APIs &amp; Webhooks</span>
             </div>
             <div class="health-row">
-              <div class="status-indicator purple pulse"></div>
-              <span>Payment Routing</span>
-              <span class="health-val">SECURE</span>
+              <div class="status-indicator purple"></div>
+              <span>Education</span>
+              <span class="health-val">BS CS, 2026</span>
             </div>
           </div>
 
           <div class="hero-actions reveal delay-3">
             <a class="btn btn-primary" href="#work">Explore my work <span class="arrow">↘</span></a>
-            <a class="btn btn-secondary" href="#contact">Start a project <span class="arrow">↗</span></a>
+            <a class="btn btn-secondary" href="./assets/cv/muhammad_abdullah_amjad.pdf" target="_blank" rel="noopener">View CV <span class="arrow">↗</span></a>
           </div>
         </div>
 
@@ -838,7 +915,7 @@ a:focus-visible, button:focus-visible {
           <div class="node n-db" style="left: 71.6%; top: 85%;"><div><strong>Database</strong><small>PostgreSQL</small></div></div>
           <div class="node center n-center" style="left: 50%; top: 50%;"><div><strong>AB</strong><small>Integration</small></div></div>
           
-          <div class="network-caption">Data flows · systems connect · problems disappear</div>
+          <div class="network-caption">APIs · backends · apps · databases</div>
         </div>
       </div>
     </section>
@@ -851,19 +928,50 @@ a:focus-visible, button:focus-visible {
       </div>
     </div>
 
+    <!-- AT A GLANCE -->
+    <section class="stats" aria-label="At a glance">
+      <div class="container stats-grid">
+        <div class="stat reveal"><div class="stat-num"><span class="count" data-to="2024" data-dec="0">2024</span></div><div class="stat-label">Writing production software professionally since</div></div>
+        <div class="stat reveal delay-1"><div class="stat-num"><span class="count" data-to="3" data-dec="0">3</span></div><div class="stat-label">Software companies, including a UK-based team</div></div>
+        <div class="stat reveal delay-2"><div class="stat-num">UK<small>&amp;</small>US</div><div class="stat-label">Environments in my current payment-security integration work</div></div>
+        <div class="stat reveal delay-3"><div class="stat-num"><span class="count" data-to="3.51" data-dec="2">3.51</span></div><div class="stat-label">CGPA, BS Computer Science, Lahore Garrison University</div></div>
+      </div>
+    </section>
+
+    <!-- CURRENT ROLE SPOTLIGHT -->
+    <section class="spot-wrap" aria-label="Current role">
+      <div class="container">
+        <div class="spot reveal">
+          <div class="spot-top">
+            <div>
+              <div class="eyebrow spot-eyebrow"><span class="availability-dot"></span>Now · since February 2026</div>
+              <h2>Implementation Engineer at <span>Inovedia Technologies</span></h2>
+              <p>I work on PCI Pal payment-security integration projects for UK and US environments. Here is what one integration looks like from start to finish:</p>
+            </div>
+          </div>
+          <div class="spot-steps">
+            <div class="spot-step reveal delay-1"><i>01</i><strong>Discovery</strong><span>Map data flows, endpoints, authentication and error handling.</span></div>
+            <div class="spot-step reveal delay-2"><i>02</i><strong>Build</strong><span>Configure REST API and webhook integrations with secure request handling.</span></div>
+            <div class="spot-step reveal delay-3"><i>03</i><strong>Test</strong><span>End-to-end tests in Postman, tracing failures to the root cause.</span></div>
+            <div class="spot-step reveal delay-4"><i>04</i><strong>Handover</strong><span>Integration specs, implementation plans and handover notes.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- PROBLEM SECTION (FLAWLESS ALIGNED ISLANDS) -->
     <section class="section problem" id="problem">
       <div class="container problem-grid">
         <div class="problem-copy">
-          <div class="eyebrow reveal">The Business Problem</div>
+          <div class="eyebrow reveal">Why integration matters</div>
           <h2 class="reveal delay-1">Your tools shouldn't live on <span>islands.</span></h2>
-          <p class="section-lead reveal delay-2">Businesses rarely run on one system. Payments, stores, CRMs, mobile apps, and databases all need to exchange information in real-time. I build the connections that make that data move reliably.</p>
+          <p class="section-lead reveal delay-2">Businesses rarely run on one system. Payments, stores, CRMs, mobile apps, and databases all need to exchange information in real-time. My work is building and testing the connections between them.</p>
           
           <!-- NEW: Client Magnet - ROI Bullets -->
           <div class="client-magnet-bullets reveal delay-3">
-            <div class="magnet-bullet"><i>✓</i><div><strong>Stop Losing Payments</strong><span>Secure, tested transaction flows that don't drop during webhooks.</span></div></div>
-            <div class="magnet-bullet"><i>✓</i><div><strong>Automated Data Sync</strong><span>No more manual entry. Your CRM, app, and backend talk instantly.</span></div></div>
-            <div class="magnet-bullet"><i>✓</i><div><strong>Enterprise Grade Security</strong><span>HMAC-SHA512 verification and strict validation on all endpoints.</span></div></div>
+            <div class="magnet-bullet"><i>✓</i><div><strong>End-to-end testing</strong><span>Requests, callbacks and webhooks tested together, not one piece at a time.</span></div></div>
+            <div class="magnet-bullet"><i>✓</i><div><strong>Consistent data</strong><span>Clear API contracts so apps, backends and databases stay in sync.</span></div></div>
+            <div class="magnet-bullet"><i>✓</i><div><strong>Secure requests</strong><span>Authentication, signature verification and input validation on endpoints.</span></div></div>
           </div>
         </div>
         
@@ -885,7 +993,7 @@ a:focus-visible, button:focus-visible {
           <div class="island" style="left: 78%; top: 25%;">Payment<small>Gateway</small></div>
           <div class="island" style="left: 22%; top: 75%;">Mobile App<small>Flutter</small></div>
           <div class="island" style="left: 78%; top: 75%;">Database<small>Data</small></div>
-          <div class="island core" style="left: 50%; top: 50%;">YOUR<br>SYSTEM<small>Connected</small></div>
+          <div class="island core" style="left: 50%; top: 50%;">CORE<br>SYSTEM<small>Connected</small></div>
         </div>
       </div>
     </section>
@@ -893,7 +1001,7 @@ a:focus-visible, button:focus-visible {
     <!-- SERVICES SECTION -->
     <section class="section" id="services">
       <div class="container">
-        <div class="eyebrow reveal">What I connect</div>
+        <div class="eyebrow reveal">What I work on</div>
         <h2 class="section-title reveal delay-1">The complicated<br>part is my part.</h2>
         <p class="section-lead reveal delay-2">I focus on the layer most users never see — the APIs, payment flows, authentication, webhooks and backend services that make products work together seamlessly.</p>
 
@@ -901,25 +1009,25 @@ a:focus-visible, button:focus-visible {
           <article class="service-card reveal">
             <span class="service-number">01</span><div class="service-icon">↔</div>
             <h3>Payment<br>Integrations</h3>
-            <p>Connect payment providers (Stripe, Fiserv, JazzCash), handle callbacks, securely hash payloads, and synchronize webhooks to backend systems.</p>
+            <p>Integrate payment gateways such as Stripe, handle callbacks, verify webhook signatures and keep transaction status in sync with the backend.</p>
             <div class="mini-line"></div>
           </article>
           <article class="service-card reveal delay-1">
             <span class="service-number">02</span><div class="service-icon">⌁</div>
             <h3>API<br>Integrations</h3>
-            <p>Develop REST APIs, connect third-party services, establish strict JWT/OAuth authentication, and build reliable error-handling pipelines.</p>
+            <p>Build and consume REST APIs, connect third-party services, implement API authentication and handle errors predictably. Tested with Postman.</p>
             <div class="mini-line"></div>
           </article>
           <article class="service-card reveal delay-2">
             <span class="service-number">03</span><div class="service-icon">◉</div>
             <h3>Backend<br>Systems</h3>
-            <p>Engineer ASP.NET Core services, implement clean architecture, design PostgreSQL databases, and manage the infrastructure.</p>
+            <p>Write C# / ASP.NET Core services and work with SQL Server, MySQL and PostgreSQL databases. Laravel backends in earlier projects.</p>
             <div class="mini-line"></div>
           </article>
           <article class="service-card reveal delay-3">
             <span class="service-number">04</span><div class="service-icon">⌘</div>
             <h3>App &<br>API Flows</h3>
-            <p>Connect Flutter mobile applications to APIs, handling decoupled architecture, state management, and strict data flow rules.</p>
+            <p>Connect Flutter mobile apps to backend APIs, with authentication and state management. Apps published on the App Store and Google Play.</p>
             <div class="mini-line"></div>
           </article>
         </div>
@@ -932,9 +1040,9 @@ a:focus-visible, button:focus-visible {
         <div class="live-architecture reveal">
           <div class="live-arch-grid">
             <div class="arch-header">
-              <div class="eyebrow" style="justify-content: center; margin-bottom: 15px;">Visualizing Reliability</div>
-              <h2>Live Architecture</h2>
-              <p>Watch how data securely moves from the client, passes through the API gateway, and is safely routed to your database and payment systems seamlessly.</p>
+              <div class="eyebrow" style="justify-content: center; margin-bottom: 15px;">Example architecture</div>
+              <h2>How a request flows</h2>
+              <p>An illustration of a typical request flow: clients call an ASP.NET API, which validates the request and routes it to the database and payment provider.</p>
             </div>
             
             <div class="data-flow-container">
@@ -979,7 +1087,7 @@ a:focus-visible, button:focus-visible {
       <div class="container">
         <div class="showcase-head">
           <div><div class="eyebrow reveal">Featured work</div><h2 class="section-title reveal delay-1">Built around<br>real flows.</h2></div>
-          <p class="section-lead reveal delay-2">A few examples from my development work. For this portfolio, the visuals intentionally explain the technical flow instead of pretending a demo needs a production backend.</p>
+          <p class="section-lead reveal delay-2">The kinds of work I've done professionally, plus my personal and academic projects. Visuals are illustrations of the technical flow, not live systems.</p>
         </div>
 
         <article class="project reveal" data-project="payment" tabindex="0" role="button" aria-label="Open Payment Integration case study">
@@ -994,7 +1102,7 @@ a:focus-visible, button:focus-visible {
           </div>
           <div class="project-visual">
             <div class="payment-ui">
-              <div class="top"><span>PAYMENT FLOW</span><span>LIVE DEMO</span></div>
+              <div class="top"><span>PAYMENT FLOW</span><span>ILLUSTRATION</span></div>
               <div class="payment-amount">$149.99</div>
               <div class="payment-status"><span class="status-dot"></span> Payment authorized & synchronized</div>
               <div style="margin-top:22px;color:#73716a;font-size:.72rem;line-height:1.8">Checkout → Gateway → Authorization → Webhook → Backend → Database</div>
@@ -1058,7 +1166,17 @@ a:focus-visible, button:focus-visible {
           </div>
           <div class="work-item reveal delay-3" data-project="daura" tabindex="0" role="button">
             <span class="work-num">05</span>
-            <div><div class="work-name">D-AURA — Donation Auditing</div><div class="work-desc">Academic capstone involving a Flutter application, backend services, reporting and AI-assisted auditing concepts.</div></div>
+            <div><div class="work-name">D-AURA — Donation Auditing</div><div class="work-desc">Final-year project: Flutter mobile app, FastAPI backend and React web portal for transparent donation tracking and reporting.</div></div>
+            <span class="work-arrow">↗</span>
+          </div>
+          <div class="work-item reveal delay-4" data-project="roadbotx" tabindex="0" role="button">
+            <span class="work-num">06</span>
+            <div><div class="work-name">RoadBotX</div><div class="work-desc">Personal project: AI-powered chatbot in a Flutter app giving guidance on traffic rules, challans and road safety.</div></div>
+            <span class="work-arrow">↗</span>
+          </div>
+          <div class="work-item reveal delay-4" data-project="interp" tabindex="0" role="button">
+            <span class="work-num">07</span>
+            <div><div class="work-name">IT Expense Interpolation App</div><div class="work-desc">University numerical computing project: Flutter app applying interpolation methods to estimate monthly expenses.</div></div>
             <span class="work-arrow">↗</span>
           </div>
         </div>
@@ -1076,34 +1194,79 @@ a:focus-visible, button:focus-visible {
         <div class="about-copy">
           <div class="eyebrow reveal">About me</div>
           <h2 class="reveal delay-1">I'm Abdullah.</h2>
-          <p class="reveal delay-2">I'm a System Integration Engineer focused on APIs, payment systems and backend services. I enjoy solving the part of software that users rarely see: making different systems communicate reliably.</p>
-          <p class="reveal delay-3">My background also includes Flutter, e-commerce platforms and REST API development, which helps me understand an integration from both the application and backend sides.</p>
+          <p class="reveal delay-2">I'm a Software Engineer from Lahore, currently working as an Implementation Engineer / System Integration Specialist at Inovedia Technologies. I enjoy the part of software users rarely see: making different systems communicate reliably.</p>
+          <p class="reveal delay-3">Before this I built Flutter apps, Laravel backends and e-commerce integrations, which helps me understand an integration from both the application and backend sides. I completed my BS in Computer Science in 2026.</p>
           <div class="toolbox reveal delay-4">
-            <span class="tool">C#</span><span class="tool">ASP.NET Core</span><span class="tool">REST APIs</span><span class="tool">Webhooks</span><span class="tool">PostgreSQL</span><span class="tool">Payment APIs</span><span class="tool">Flutter</span><span class="tool">Shopify APIs</span><span class="tool">WooCommerce</span><span class="tool">Git</span><span class="tool">Postman</span>
+            <span class="tool">C#</span><span class="tool">ASP.NET Core</span><span class="tool">REST APIs</span><span class="tool">Webhooks</span><span class="tool">SQL Server</span><span class="tool">MySQL</span><span class="tool">PostgreSQL</span><span class="tool">Postman</span><span class="tool">Flutter</span><span class="tool">Laravel</span><span class="tool">React</span><span class="tool">Git</span>
           </div>
 
-          <div class="experience reveal delay-2">
-            <div class="experience-row">
-              <time>2026 — Present</time>
-              <div>
-                <h3>Backend C# Engineer & Implementation Engineer</h3>
-                <p><strong>Inovedia Technologies</strong><br>Working with system integrations, enterprise APIs, backend services and payment workflows.</p>
+          <div class="xp reveal delay-2">
+            <div class="certs-title" style="margin-top:44px">Experience · tap a role to expand</div>
+            <details class="xp-card current" open>
+              <summary>
+                <div class="xp-head"><span class="xp-badge"><span class="availability-dot"></span>Current role</span><time>Feb 2026 — Present</time></div>
+                <h3>Implementation Engineer / System Integration Specialist</h3>
+                <div class="xp-org">Inovedia Technologies · Lahore</div>
+                <span class="xp-toggle" aria-hidden="true">+</span>
+              </summary>
+              <div class="xp-body">
+                <ul>
+                  <li>Implementation and system-integration work on PCI Pal payment-security projects for UK and US environments, from discovery to production handover.</li>
+                  <li>Build and configure REST API and webhook integrations between client platforms and payment services.</li>
+                  <li>Implement and verify API authentication flows, keys and secure request handling.</li>
+                  <li>Plan and run integration and end-to-end tests in Postman, tracing failures to their root cause.</li>
+                  <li>Write integration specifications, implementation plans and handover notes.</li>
+                </ul>
+                <div class="tags"><span class="tag">REST APIs</span><span class="tag">Webhooks</span><span class="tag">API authentication</span><span class="tag">Postman</span><span class="tag">Payment gateways</span><span class="tag">Documentation</span></div>
               </div>
-            </div>
-            <div class="experience-row">
-              <time>Previous</time>
-              <div>
-                <h3>Software & Mobile Development</h3>
-                <p>Built Flutter applications, REST APIs, e-commerce integrations and backend systems across freelance and software projects.</p>
+            </details>
+            <details class="xp-card">
+              <summary>
+                <div class="xp-head"><span class="xp-badge muted">Previous</span><time>Jul 2024 — Jan 2026</time></div>
+                <h3>Software Engineer</h3>
+                <div class="xp-org">Best IT Solutions · Lahore</div>
+                <span class="xp-toggle" aria-hidden="true">+</span>
+              </summary>
+              <div class="xp-body">
+                <ul>
+                  <li>Developed cross-platform Flutter apps for client projects, including a European car parking system and the NexComfort and BazaarNest e-commerce apps.</li>
+                  <li>Integrated apps with backend services and third-party APIs, including WooCommerce, Shopify and Stripe payments.</li>
+                  <li>Built Laravel backends with MySQL, including QuickTempMail and a car parking website.</li>
+                  <li>Published the Achha eMart app to the App Store and Google Play with push notifications.</li>
+                  <li>Built Make.com automations and Botpress chatbots connecting business tools through APIs.</li>
+                </ul>
+                <div class="tags"><span class="tag">Flutter</span><span class="tag">Laravel</span><span class="tag">MySQL</span><span class="tag">Shopify</span><span class="tag">WooCommerce</span><span class="tag">Stripe</span></div>
               </div>
-            </div>
-            <div class="experience-row">
-              <time>Education</time>
-              <div>
+            </details>
+            <details class="xp-card">
+              <summary>
+                <div class="xp-head"><span class="xp-badge muted">Previous</span><time>May 2025 — Nov 2025</time></div>
+                <h3>Software Engineer</h3>
+                <div class="xp-org">TheCodev Ltd. (UK) · Remote</div>
+                <span class="xp-toggle" aria-hidden="true">+</span>
+              </summary>
+              <div class="xp-body">
+                <ul><li>Developed and maintained features for mobile applications and websites as part of a UK-based software team.</li></ul>
+                <div class="tags"><span class="tag">Mobile apps</span><span class="tag">Websites</span><span class="tag">Remote team</span></div>
+              </div>
+            </details>
+            <details class="xp-card">
+              <summary>
+                <div class="xp-head"><span class="xp-badge muted">Education</span><time>2022 — 2026</time></div>
                 <h3>BS Computer Science</h3>
-                <p>Lahore Garrison University — 2022–2026.</p>
+                <div class="xp-org">Lahore Garrison University · CGPA 3.51</div>
+                <span class="xp-toggle" aria-hidden="true">+</span>
+              </summary>
+              <div class="xp-body">
+                <ul><li>Final-year project: D-AURA, a donation auditing and reporting system (Flutter, FastAPI, React).</li><li>FSc Pre-Engineering, Punjab Group of Colleges, Grade A.</li></ul>
               </div>
-            </div>
+            </details>
+          </div>
+          <div class="certs-title reveal">Certifications &amp; training</div>
+          <div class="certs">
+            <div class="cert reveal"><i>✦</i><strong>Google Cybersecurity</strong><span>Professional Certificate · Coursera · 2025</span></div>
+            <div class="cert reveal delay-1"><i>⚙</i><strong>Google AI Automation</strong><span>Professional Certificate · Coursera · 2025</span></div>
+            <div class="cert reveal delay-2"><i>★</i><strong>ISPR Summer Internship</strong><span>Inter-Services Public Relations · 2025</span></div>
           </div>
         </div>
       </div>
@@ -1113,14 +1276,14 @@ a:focus-visible, button:focus-visible {
     <section class="section contact" id="contact">
       <div class="container">
         <div class="contact-box reveal">
-          <div class="eyebrow">Let's Fix Your Flow</div>
-          <h2>Stop losing customers to broken systems.</h2>
-          <p>Failing integrations bleed revenue. Whether your payment gateway isn't talking to your backend, or you need a reliable third-party API integrated safely—let's build a solution that actually works.</p>
+          <div class="eyebrow">Contact</div>
+          <h2>Let's get in touch.</h2>
+          <p>I'm open to software engineering and system integration roles. Email is the best way to reach me, and my CV is linked below.</p>
           <div class="contact-actions">
             <a class="btn btn-primary" href="mailto:abdullahamjadlhr2020@gmail.com">Email me ↗</a>
             <a class="btn btn-secondary" href="https://wa.me/923074060301" target="_blank" rel="noopener">WhatsApp ↗</a>
             <a class="btn btn-secondary" href="https://www.linkedin.com/in/muhammad-abdullah-amjad-flutter-developer" target="_blank" rel="noopener">LinkedIn ↗</a>
-            <a class="btn btn-secondary" href="./assets/cv/Muhammad_Abdullah_Amjad.pdf" target="_blank" rel="noopener">View CV ↗</a>
+            <a class="btn btn-secondary" href="./assets/cv/muhammad_abdullah_amjad.pdf" target="_blank" rel="noopener">View CV ↗</a>
           </div>
         </div>
         <footer class="footer">
@@ -1150,7 +1313,7 @@ a:focus-visible, button:focus-visible {
         <div class="modal-flow" id="modalFlow"></div>
         <div class="modal-details" id="modalDetails"></div>
         <div class="contact-actions" style="margin-top:28px">
-          <a class="btn btn-primary" href="#contact" id="modalContact">Discuss a similar project <span class="arrow">↗</span></a>
+          <a class="btn btn-primary" href="#contact" id="modalContact">Get in touch <span class="arrow">↗</span></a>
         </div>
       </div>
     </div>
@@ -1289,10 +1452,24 @@ a:focus-visible, button:focus-visible {
         },
         daura: {
           label:'05 / Academic capstone', title:'D-AURA — Donation Auditing',
-          description:'My final-year project focused on donation auditing and reporting, combining a Flutter application with backend services and AI-assisted auditing concepts.',
-          tags:['Flutter','Django','ORM','AI-assisted auditing'],
-          flow:['Donor','Flutter App','Backend','Audit Logic','Reports'],
+          description:'My final-year project on donation auditing and unbiased reporting: a Flutter mobile app, a FastAPI backend and a React web portal, with AI-assisted fraud detection planned as the next phase.',
+          tags:['Flutter','FastAPI','React','AI-assisted fraud detection (planned)'],
+          flow:['Donor','Flutter App','FastAPI','Audit Logic','React Portal'],
           details:[['Problem','Create a system that improves transparency and reporting around donation activity.'],['Focus','Mobile experience, backend services, data management and unbiased reporting concepts.']]
+        },
+        roadbotx: {
+          label:'06 / Personal project', title:'RoadBotX',
+          description:'A personal project: a Flutter app with an AI-powered chatbot that answers questions about traffic rules, challans and road safety.',
+          tags:['Flutter','AI chatbot','REST APIs'],
+          flow:['User','Flutter App','Chat API','AI Model','Answer'],
+          details:[['Problem','Make traffic rules and challan information easy to look up in plain language.'],['Focus','Chat interface, API calls to the AI service and clear, safe responses.']]
+        },
+        interp: {
+          label:'07 / University project', title:'IT Expense Interpolation App',
+          description:'A numerical computing course project: a Flutter app that applies interpolation methods to estimate monthly IT expenses from known data points.',
+          tags:['Flutter','Dart','Numerical methods'],
+          flow:['Input data','Method','Interpolation','Estimate','Result'],
+          details:[['Problem','Estimate missing monthly values from a small set of known figures.'],['Focus','Implementing interpolation methods correctly and presenting results clearly.']]
         }
       };
 
@@ -1356,6 +1533,56 @@ document.addEventListener('DOMContentLoaded', () => {
     if (/Description\./i.test(p.textContent.trim())) {
       p.textContent = 'A payment flow designed around authorization, webhook handling, backend synchronization and reliable final transaction state.';
     }
+  });
+});
+</script>
+
+<script id="v3-enhancements-js">
+document.addEventListener('DOMContentLoaded', () => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Role rotator
+  const roles = ['Software Engineer', '.NET Developer', 'System Integration Specialist'];
+  const el = document.getElementById('roleText');
+  if (el && !reduce) {
+    let r = 0, i = roles[0].length, deleting = true;
+    const tick = () => {
+      const word = roles[r];
+      if (deleting) { i--; if (i <= 0) { deleting = false; r = (r + 1) % roles.length; } }
+      else { i++; if (i >= roles[r].length) { deleting = true; el.textContent = roles[r]; return setTimeout(tick, 1800); } }
+      el.textContent = roles[r].slice(0, Math.max(i, 0)) || '\u00a0';
+      setTimeout(tick, deleting ? 40 : 75);
+    };
+    setTimeout(tick, 2200);
+  }
+  // Count-up stats
+  const counts = document.querySelectorAll('.count');
+  const run = (c) => {
+    const to = parseFloat(c.dataset.to), dec = +c.dataset.dec || 0;
+    const from = to > 1000 ? to - 40 : 0, t0 = performance.now(), dur = 1400;
+    const step = (t) => {
+      const k = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - k, 3);
+      c.textContent = (from + (to - from) * e).toFixed(dec);
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  // Terminal lines
+  const lines = document.querySelectorAll('#typed-response > div');
+  const showLines = () => lines.forEach((l, n) => setTimeout(() => l.classList.add('shown'), 500 + n * 380));
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver((ents, obs) => ents.forEach(en => {
+      if (!en.isIntersecting) return;
+      if (en.target.classList.contains('count')) run(en.target);
+      else showLines();
+      obs.unobserve(en.target);
+    }), { threshold: .4 });
+    counts.forEach(c => io.observe(c));
+    const term = document.querySelector('.api-terminal'); if (term) io.observe(term);
+  } else { lines.forEach(l => l.classList.add('shown')); }
+  // Cursor hover on new elements
+  document.querySelectorAll('.stat, .cert, .spot-step, .xp-card summary').forEach(x => {
+    x.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+    x.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
   });
 });
 </script>
