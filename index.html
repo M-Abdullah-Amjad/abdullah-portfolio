@@ -34,7 +34,7 @@
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    html { scroll-padding-top: 92px; }
     body {
       margin: 0; background: var(--bg); color: var(--ink);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -758,7 +758,7 @@ a:focus-visible, button:focus-visible {
 /* Role rotator */
 .role-line{display:flex;align-items:center;gap:10px;margin:-10px 0 22px;font-size:clamp(1rem,1.8vw,1.3rem);font-weight:750;letter-spacing:-.01em}
 .role-line .role-label{color:var(--muted);font-weight:600}
-.role-text{color:var(--ink);border-right:2px solid var(--accent);padding-right:4px;white-space:nowrap;animation:caret 1s steps(1) infinite}
+.role-text{display:inline-block;min-height:1.5em;color:var(--ink);border-right:2px solid var(--accent);padding-right:4px;white-space:nowrap;animation:caret 1s steps(1) infinite}
 @keyframes caret{50%{border-color:transparent}}
 /* Stats strip */
 .stats{padding:56px 0 20px}
@@ -788,7 +788,7 @@ a:focus-visible, button:focus-visible {
 #typed-response > div{opacity:0;transform:translateX(-6px);transition:opacity .35s ease,transform .35s ease}
 #typed-response > div.shown{opacity:1;transform:none}
 @media (max-width:1000px){.stats-grid{grid-template-columns:repeat(2,1fr)}.certs{grid-template-columns:1fr}}
-@media (max-width:700px){.experience-row::before{display:none}.role-line{flex-wrap:wrap;gap:4px}}
+@media (max-width:700px){.experience-row::before{display:none}.role-line{flex-direction:column;align-items:flex-start;gap:4px}.role-text{display:block;min-height:1.5em;line-height:1.5}}
 @media (prefers-reduced-motion: reduce){#typed-response > div{opacity:1;transform:none}}
 
 /* Spotlight */
@@ -846,8 +846,9 @@ a:focus-visible, button:focus-visible {
 </button>
     </div>
     <div class="nav-links" id="navLinks">
-      <a href="#work">Work</a>
+      <a href="#now">Current role</a>
       <a href="#services">Skills</a>
+      <a href="#work">Work</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </div>
@@ -939,7 +940,7 @@ a:focus-visible, button:focus-visible {
     </section>
 
     <!-- CURRENT ROLE SPOTLIGHT -->
-    <section class="spot-wrap" aria-label="Current role">
+    <section class="spot-wrap" id="now" aria-label="Current role">
       <div class="container">
         <div class="spot reveal">
           <div class="spot-top">
@@ -1282,7 +1283,7 @@ a:focus-visible, button:focus-visible {
           <div class="contact-actions">
             <a class="btn btn-primary" href="mailto:abdullahamjadlhr2020@gmail.com">Email me ↗</a>
             <a class="btn btn-secondary" href="https://wa.me/923074060301" target="_blank" rel="noopener">WhatsApp ↗</a>
-            <a class="btn btn-secondary" href="https://www.linkedin.com/in/muhammad-abdullah-amjad-flutter-developer" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a class="btn btn-secondary" href="https://www.linkedin.com/in/muhammad-abdullah-amjad-developer" target="_blank" rel="noopener">LinkedIn ↗</a>
             <a class="btn btn-secondary" href="./assets/cv/muhammad_abdullah_amjad.pdf" target="_blank" rel="noopener">View CV ↗</a>
           </div>
         </div>
@@ -1290,7 +1291,7 @@ a:focus-visible, button:focus-visible {
           <span>© <span id="year"></span> Muhammad Abdullah Amjad. </span>
           <div class="footer-links">
             <a href="https://github.com/M-Abdullah-Amjad" target="_blank" rel="noopener">GitHub</a>
-            <a href="https://www.linkedin.com/in/muhammad-abdullah-amjad-flutter-developer" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://www.linkedin.com/in/muhammad-abdullah-amjad-developer" target="_blank" rel="noopener">LinkedIn</a>
             <a href="mailto:abdullahamjadlhr2020@gmail.com">Email</a>
           </div>
         </footer>
@@ -1355,7 +1356,7 @@ a:focus-visible, button:focus-visible {
 
       const sectionObserver = new IntersectionObserver((entries) => {
         const visibleSections = entries.filter(e => e.isIntersecting).sort((a,b) => b.intersectionRatio - a.intersectionRatio);
-        if(visibleSections.length > 0) setActiveLink(visibleSections[0].target.id);
+        if(visibleSections.length > 0 && !document.body.dataset.navLock) setActiveLink(visibleSections[0].target.id);
       }, { rootMargin: '-25% 0px -55% 0px', threshold: [0.05, 0.15, 0.3, 0.5] });
       
       sections.forEach(s => sectionObserver.observe(s));
@@ -1579,6 +1580,23 @@ document.addEventListener('DOMContentLoaded', () => {
     counts.forEach(c => io.observe(c));
     const term = document.querySelector('.api-terminal'); if (term) io.observe(term);
   } else { lines.forEach(l => l.classList.add('shown')); }
+  // Precise nav scrolling (accounts for fixed header, locks active state while scrolling)
+  let navLock = null;
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href').slice(1);
+      const target = id ? document.getElementById(id) : null;
+      if (!target) return;
+      e.preventDefault();
+      const navH = (document.getElementById('nav')?.offsetHeight || 64) + 28;
+      const y = id === 'home' ? 0 : target.getBoundingClientRect().top + window.scrollY - navH;
+      document.querySelectorAll('.nav-links a').forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+      document.body.dataset.navLock = '1';
+      clearTimeout(navLock); navLock = setTimeout(() => { delete document.body.dataset.navLock; }, 1100);
+      window.scrollTo({ top: Math.max(0, y), behavior: reduce ? 'auto' : 'smooth' });
+      history.replaceState(null, '', '#' + id);
+    });
+  });
   // Cursor hover on new elements
   document.querySelectorAll('.stat, .cert, .spot-step, .xp-card summary').forEach(x => {
     x.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
