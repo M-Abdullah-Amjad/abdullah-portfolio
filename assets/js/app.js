@@ -219,8 +219,8 @@ updateForm();
 // Pause off-screen decoration
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('live', e.isIntersecting)));
-  $$('.pcard').forEach(el => io.observe(el));
-} else $$('.pcard').forEach(el => el.classList.add('live'));
+  $$('.hero, .ticker').forEach(el => io.observe(el));
+} else $$('.hero, .ticker').forEach(el => el.classList.add('live'));
 
 /* ---------------- Motion ---------------- */
 if (!hasGSAP) return;
@@ -257,10 +257,8 @@ mm.add({
         }
       }
     });
-    gsap.fromTo('.work-bg', { xPercent: 0 }, { xPercent: -45, ease: 'none', scrollTrigger: { trigger: '.work-pin', start: 'top bottom', end: () => '+=' + (distance() + innerHeight), scrub: true } });
     cards.forEach((c, i) => {
-      gsap.fromTo($('.pcard-art', c), { xPercent: 12 }, { xPercent: -12, ease: 'none', scrollTrigger: { trigger: c, containerAnimation: slide, start: 'left right', end: 'right left', scrub: true } });
-      if (i) gsap.fromTo(c, { rotationY: -18, scale: .86, opacity: .35 }, { rotationY: 0, scale: 1, opacity: 1, ease: 'none', scrollTrigger: { trigger: c, containerAnimation: slide, start: 'left right', end: 'left 35%', scrub: true } });
+      if (i) gsap.fromTo(c, { opacity: .35 }, { opacity: 1, ease: 'none', scrollTrigger: { trigger: c, containerAnimation: slide, start: 'left right', end: 'left 45%', scrub: true } });
       // keyboard focus brings its card into view
       on(c, 'focusin', e => {
         if (!e.target.matches(':focus-visible')) return;
@@ -274,7 +272,6 @@ mm.add({
   } else {
     cards.forEach(c => {
       gsap.from(c, { y: 70, rotationX: small ? 6 : 10, autoAlpha: 0, scrollTrigger: { trigger: c, start: 'top 90%', once: true } });
-      gsap.fromTo($('.pcard-art', c), { yPercent: 7 }, { yPercent: -7, ease: 'none', scrollTrigger: { trigger: c, scrub: true } });
     });
   }
   // masked image reveal + wire drawing for each schematic
@@ -301,26 +298,24 @@ mm.add({
   if (atTop) {
     const intro = gsap.timeline({ defaults: { duration: 1.2 } });
     intro
-      .from(split ? split.chars : '.hero h1 .hl', { yPercent: 115, rotationX: -85, autoAlpha: 0, filter: 'blur(12px)', clipPath: 'inset(0 0 100% 0)', transformOrigin: '50% 100% -30px', stagger: .032, clearProps: 'filter,clipPath' }, .1)
+      .from(split ? split.chars : '.hero h1 .hl', { yPercent: 115, rotationX: -85, autoAlpha: 0, transformOrigin: '50% 100% -30px', stagger: .032 }, .1)
       .from('.nav', { y: -40, autoAlpha: 0, clearProps: 'all' }, .2)
       .from('.portrait', { clipPath: 'inset(100% 0 0 0 round 200px 200px 18px 18px)', duration: 1.5, ease: 'expo.inOut', clearProps: 'clipPath' }, .15)
       .from('.portrait img', { scale: 1.5, duration: 1.8, clearProps: 'transform' }, .4)
       .from('.halo, .orbit', { autoAlpha: 0, scale: .4, stagger: .1, duration: 1.6, clearProps: 'scale' }, .5)
       .from('.portrait-tag, .float-note', { autoAlpha: 0, duration: .8, stagger: .15 }, 1.2)
-      .from('[data-hero]', { y: 34, autoAlpha: 0, filter: 'blur(8px)', stagger: .09, clearProps: 'filter' }, .55);
+      .from('[data-hero]', { y: 34, autoAlpha: 0, stagger: .09 }, .55);
   }
   const out = gsap.timeline({ scrollTrigger: { trigger: '.after-hero', start: 'top bottom', end: 'top top', scrub: true,
     onLeave: () => hero.classList.add('gone'), onEnterBack: () => hero.classList.remove('gone') } });
   cleanups.push(() => hero.classList.remove('gone', 'stick'));
-  out.to('.hero h1', { yPercent: -18, scale: small ? 1 : 1.12, transformOrigin: '0 50%', opacity: .08, ease: 'none' }, 0)
-     .to('.hero-visual', { yPercent: small ? -8 : 12, scale: .84, rotationY: small ? 0 : -16, opacity: .2, ease: 'none' }, 0)
-     .to('.hero-bg .grid-floor', { yPercent: 30, ease: 'none' }, 0)
+  out.to('.hero h1', { yPercent: -14, opacity: .08, ease: 'none' }, 0)
+     .to('.hero-visual', { yPercent: small ? -8 : 12, opacity: .2, ease: 'none' }, 0)
      .to('.scroll-hint', { autoAlpha: 0, duration: .1, ease: 'none' }, 0);
 
   /* Ticker: constant drift that surges with scroll speed, idle when off screen */
   const loop = gsap.to('.ticker-track', { xPercent: -50, duration: 34, ease: 'none', repeat: -1, paused: true });
-  ScrollTrigger.create({ trigger: '.ticker', onToggle: s => loop.paused(!s.isActive),
-    onUpdate: s => { loop.timeScale(1 + Math.min(5, Math.abs(s.getVelocity()) / 500)); gsap.to(loop, { timeScale: 1, duration: 1, overwrite: true }); } });
+  ScrollTrigger.create({ trigger: '.ticker', onToggle: s => loop.paused(!s.isActive) });
 
   /* Section headings: masked character rise; dividers draw */
   $$('[data-split]').forEach(h => {
@@ -340,14 +335,7 @@ mm.add({
   /* Skills: doors swing open in sequence, tiles assemble from depth */
   gsap.from('.door-wrap', { y: 110, rotationY: small ? 0 : -38, rotationX: small ? 8 : 0, z: -160, autoAlpha: 0, stagger: .1, duration: 1.3, scrollTrigger: { trigger: '.doors', start: 'top 82%', once: true } });
   gsap.from('.tech', { y: () => gsap.utils.random(30, 90), z: -200, autoAlpha: 0, stagger: { each: .025, from: 'random' }, scrollTrigger: { trigger: '.techfield', start: 'top 85%', once: true } });
-  if (!small) $$('.tech').forEach((t, i) => {
-    const float = gsap.to(t, { yPercent: i % 2 ? 9 : -9, duration: 2.4 + (i % 5) * .35, ease: 'sine.inOut', yoyo: true, repeat: -1, paused: true });
-    ScrollTrigger.create({ trigger: '.techfield', onToggle: s => float.paused(!s.isActive) });
-  });
-
-  /* Story: full-width scene opens from a rounded window */
-  gsap.fromTo('.story', { clipPath: small ? 'inset(0% 3% 0% 3% round 28px)' : 'inset(0% 9% 0% 9% round 60px)' },
-    { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: '.story', start: 'top bottom', end: 'top 15%', scrub: true } });
+  /* Story: cards arrive one by one */
   $$('.tl-card').forEach(c => gsap.from(c, { x: small ? 0 : 90, y: 40, rotationY: small ? 0 : -14, autoAlpha: 0, transformOrigin: '0 50%', scrollTrigger: { trigger: c, start: 'top 88%', once: true } }));
 
   /* About: words light up with scroll, rings counter-rotate, card turns in */
@@ -363,42 +351,15 @@ mm.add({
   gsap.from('.contact-form', { y: 90, rotationX: 12, autoAlpha: 0, scrollTrigger: { trigger: '.contact-grid', start: 'top 82%', once: true } });
   gsap.from('.footer-name', { yPercent: 70, ease: 'none', scrollTrigger: { trigger: '.footer', start: 'top bottom', end: 'bottom bottom', scrub: true } });
 
-  /* Hero particles (canvas), only while visible */
-  const canvas = $('#particles'), g = canvas.getContext('2d');
-  let w = 0, h = 0, px = 0, py = 0, visible = true;
-  const dots = Array.from({ length: small ? 28 : 80 }, () => ({ x: Math.random(), y: Math.random(), z: .25 + Math.random() * .75 }));
-  const size = () => { const d = Math.min(devicePixelRatio || 1, 1.5); w = canvas.clientWidth; h = canvas.clientHeight; canvas.width = w * d; canvas.height = h * d; g.setTransform(d, 0, 0, d, 0, 0); };
-  size(); on(window, 'resize', size, { passive: true });
-  const draw = () => {
-    if (!visible || hero.classList.contains('gone') || scrollY > innerHeight * 1.2) return;
-    g.clearRect(0, 0, w, h);
-    g.fillStyle = '#d5f36a';
-    for (const d of dots) {
-      d.y -= .00022 * d.z; if (d.y < -.02) d.y = 1.02;
-      g.globalAlpha = d.z * .5;
-      g.beginPath(); g.arc(d.x * w + px * d.z * 36, d.y * h + py * d.z * 36, d.z * 1.8, 0, 6.29); g.fill();
-    }
-  };
-  gsap.ticker.add(draw);
-  const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; }); io.observe(hero);
-  cleanups.push(() => { gsap.ticker.remove(draw); io.disconnect(); });
-
-  /* Pointer: spotlight, depth, tilt, magnetism, cursor */
+  /* Pointer: spotlight, small-card tilt, magnetism, cursor */
   if (fine) {
-    const setters = $$('.hero [data-depth]').map(el => ({ d: +el.dataset.depth, x: gsap.quickTo(el, 'x', { duration: 1.2, ease: 'power3' }), y: gsap.quickTo(el, 'y', { duration: 1.2, ease: 'power3' }) }));
-    const stage = $('.stage3d');
-    const rx = gsap.quickTo(stage, 'rotationX', { duration: .9, ease: 'power3' }), ry = gsap.quickTo(stage, 'rotationY', { duration: .9, ease: 'power3' });
-    const light = { x: 70, y: 35 };
-    const lx = gsap.quickTo(light, 'x', { duration: .7, ease: 'power3', onUpdate: () => hero.style.setProperty('--mx', light.x + '%') });
-    const ly = gsap.quickTo(light, 'y', { duration: .7, ease: 'power3', onUpdate: () => hero.style.setProperty('--my', light.y + '%') });
+    const spot = $('.spot');
+    const lx = gsap.quickTo(spot, 'x', { duration: .7, ease: 'power3' });
+    const ly = gsap.quickTo(spot, 'y', { duration: .7, ease: 'power3' });
     on(hero, 'pointermove', e => {
-      const r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      lx(x * 100); ly(y * 100);
-      px = x - .5; py = y - .5;
-      setters.forEach(s => { s.x(-px * s.d * 2); s.y(-py * s.d * 2); });
-      ry(px * 18); rx(-py * 14);
+      const r = hero.getBoundingClientRect();
+      lx(e.clientX - r.left); ly(e.clientY - r.top);
     }, { passive: true });
-    on(hero, 'pointerleave', () => { rx(0); ry(0); });
 
     const tilt = (el, amount) => {
       gsap.set(el, { transformPerspective: 1100 });
@@ -410,7 +371,6 @@ mm.add({
       }, { passive: true });
       on(el, 'pointerleave', () => { x(0); y(0); });
     };
-    $$('.pcard-tilt').forEach(el => tilt(el, 6));
     $$('.door-face').forEach(el => tilt(el, 14));
     $$('.tilt').forEach(el => tilt(el, 12));
     $$('.tech-face').forEach(el => tilt(el, 22));
