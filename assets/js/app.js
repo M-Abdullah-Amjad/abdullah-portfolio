@@ -115,27 +115,24 @@ const doorInfo = [
   ['E-commerce Development', 'Project-based experience with Shopify, WooCommerce, Stripe and e-commerce application workflows.', ['Shopify', 'WooCommerce', 'Stripe', 'Laravel']]
 ];
 const doors = $$('.door'), tech = $$('.tech');
+// what is behind each door
+doors.forEach((d, i) => $('.door-room', d).append(...doorInfo[i][2].map(c => Object.assign(document.createElement('span'), { textContent: c }))));
 function openDoor(i, animate) {
   const [title, text, chips] = doorInfo[i];
   $('#doorTitle').textContent = title;
   $('#doorText').textContent = text;
   $('#doorChips').replaceChildren(...chips.map(c => Object.assign(document.createElement('span'), { className: 'chip', textContent: c })));
   doors.forEach((d, n) => d.setAttribute('aria-pressed', n === i));
-  // System Integration lists delivery skills rather than tools, so no tile is dimmed for it
   const names = tech.map(t => $('.tech-face span', t).textContent);
-  const anyMatch = chips.some(c => names.includes(c));
   tech.forEach((t, n) => {
     const hit = chips.includes(names[n]);
     t.classList.toggle('lit', hit);
-    t.classList.toggle('dim', anyMatch && !hit);
+    t.classList.toggle('dim', !hit);
   });
   if (animate && hasGSAP && motion())
     gsap.fromTo('#doorDetail > *, #doorChips .chip', { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: .035, duration: .6, ease: 'expo.out', overwrite: true });
 }
-doors.forEach((d, i) => d.addEventListener('click', () => {
-  openDoor(i, true);
-  if (innerWidth <= 860) $('.skill-panel').scrollIntoView({ behavior: motion() ? 'smooth' : 'auto', block: 'start' });
-}));
+doors.forEach((d, i) => d.addEventListener('click', () => openDoor(i, true)));
 openDoor(0);
 
 // Dialogs
@@ -371,7 +368,7 @@ mm.add({
       }, { passive: true });
       on(el, 'pointerleave', () => { x(0); y(0); });
     };
-    $$('.door-face').forEach(el => tilt(el, 14));
+    $$('.door').forEach(el => tilt(el, 8));
     $$('.tilt').forEach(el => tilt(el, 12));
     $$('.tech-face').forEach(el => tilt(el, 22));
     tilt(card, 16);
